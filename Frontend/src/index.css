@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 15% 97%;
+    --foreground: 32 100% 17%;
+
+    --card: 40 15% 94%;
+    --card-foreground: 32 100% 17%;
+
+    --popover: 40 15% 97%;
+    --popover-foreground: 32 100% 17%;
+
+    --primary: 116 57% 26%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 32 100% 17%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 66 30% 90%;
+    --muted-foreground: 32 40% 35%;
+
+    --accent: 44 93% 49%;
+    --accent-foreground: 32 100% 17%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 15% 85%;
+    --input: 40 15% 85%;
+    --ring: 116 57% 26%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 116 57% 20%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 101 81% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 116 50% 28%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 116 40% 25%;
+    --sidebar-ring: 44 93% 49%;
+
+    /* Custom tokens */
+    --primary-light: 27 75% 38%;
+    --primary-dark: 27 85% 29%;
+    --secondary-light: 32 60% 30%;
+    --lime: 66 64% 49%;
+    --hero-gradient: linear-gradient(135deg, hsl(116 57% 26%) 0%, hsl(101 81% 35%) 50%, hsl(32 100% 17%) 100%);
+    --warm-overlay: linear-gradient(180deg, hsl(32 100% 17% / 0.1) 0%, hsl(40 15% 97% / 0) 100%);
+  }
+
+  .dark {
+    --background: 150 20% 8%;
+    --foreground: 40 20% 90%;
+    --card: 150 20% 12%;
+    --card-foreground: 40 20% 90%;
+    --popover: 150 20% 12%;
+    --popover-foreground: 40 20% 90%;
+    --primary: 152 40% 45%;
+    --primary-foreground: 150 30% 8%;
+    --secondary: 30 30% 45%;
+    --secondary-foreground: 40 20% 97%;
+    --muted: 150 15% 18%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 25 80% 55%;
+    --accent-foreground: 150 30% 8%;
+    --border: 150 15% 22%;
+    --input: 150 15% 22%;
+    --ring: 152 40% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
