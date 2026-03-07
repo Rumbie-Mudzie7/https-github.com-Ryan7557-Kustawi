@@ -1,8 +1,12 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
+import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
 import { MapPin, Phone, Mail, Clock, Headphones, BookOpen, Heart } from "lucide-react";
 import { toast } from "sonner";
 
@@ -12,12 +16,29 @@ const supportServices = [
   { icon: Heart, title: "Student Wellness", desc: "Counseling and wellness support", hours: "Mon-Fri: 8AM-4PM" },
 ];
 
+const contactSchema = z.object({
+  name: z.string().min(2, "Name must be at least 2 characters"),
+  email: z.string().email("Invalid email address"),
+  subject: z.string().min(3, "Subject must be at least 3 characters"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
+
+type ContactValues = z.infer<typeof contactSchema>;
+
 const Contact = () => {
-  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const form = useForm<ContactValues>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    },
+  });
+
+  const onSubmit = async (values: ContactValues) => {
     setLoading(true);
 
     try {
@@ -27,10 +48,10 @@ const Contact = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          full_name: form.name,
-          email: form.email,
-          subject: form.subject,
-          message: form.message,
+          full_name: values.name,
+          email: values.email,
+          subject: values.subject,
+          message: values.message,
         }),
       });
 
@@ -41,7 +62,7 @@ const Contact = () => {
       }
 
       toast.success("Inquiry sent successfully! We'll respond within 24 hours.");
-      setForm({ name: "", email: "", subject: "", message: "" });
+      form.reset();
     } catch (error: any) {
       console.error("Error sending inquiry:", error);
       toast.error(error.message || "Something went wrong. Please try again later.");
@@ -66,27 +87,75 @@ const Contact = () => {
           {/* Inquiry Form */}
           <div>
             <h2 className="font-display text-2xl font-bold mb-6" id="inquiry">Send an Inquiry</h2>
-            <form onSubmit={handleSubmit} className="space-y-4 bg-card border border-border rounded-lg p-6">
-              <div>
-                <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} required />
-              </div>
-              <div>
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required />
-              </div>
-              <div>
-                <Label htmlFor="subject">Subject</Label>
-                <Input id="subject" value={form.subject} onChange={e => setForm({ ...form, subject: e.target.value })} required />
-              </div>
-              <div>
-                <Label htmlFor="message">Message</Label>
-                <Textarea id="message" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} rows={5} required />
-              </div>
-              <Button type="submit" disabled={loading} className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8">
-                {loading ? "Sending..." : "Send Inquiry"}
-              </Button>
-            </form>
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 bg-card border border-border rounded-lg p-6">
+                <FieldGroup>
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <Field>
+                          <FieldLabel htmlFor="name">Full Name</FieldLabel>
+                          <FormControl>
+                            <Input id="name" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </Field>
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <Field>
+                          <FieldLabel htmlFor="email">Email</FieldLabel>
+                          <FormControl>
+                            <Input id="email" type="email" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </Field>
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="subject"
+                    render={({ field }) => (
+                      <FormItem>
+                        <Field>
+                          <FieldLabel htmlFor="subject">Subject</FieldLabel>
+                          <FormControl>
+                            <Input id="subject" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </Field>
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <Field>
+                          <FieldLabel htmlFor="message">Message</FieldLabel>
+                          <FormControl>
+                            <Textarea id="message" {...field} rows={5} />
+                          </FormControl>
+                          <FormMessage />
+                        </Field>
+                      </FormItem>
+                    )}
+                  />
+                </FieldGroup>
+                <Button type="submit" disabled={loading} className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8 mt-4">
+                  {loading ? "Sending..." : "Send Inquiry"}
+                </Button>
+              </form>
+            </Form>
           </div>
 
           {/* Location & Info */}
@@ -112,7 +181,7 @@ const Contact = () => {
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-accent shrink-0" />
-                    <span>info@tvob.co.za</span>
+                    <span>info@kustawi.co.za</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Clock className="w-4 h-4 text-accent shrink-0" />

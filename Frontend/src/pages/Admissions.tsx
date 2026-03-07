@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
+import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
 import { FileText, ClipboardList, HelpCircle } from "lucide-react";
 import { toast } from "sonner";
 
@@ -17,41 +21,80 @@ const faqs = [
   { q: "Do you offer online programs?", a: "Select programs are available in hybrid or fully online formats. Check individual program pages for availability." },
 ];
 
-const Admissions = () => {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    program: "",
-    nqfLevel: "",
-    modeOfStudy: "",
-    idPassportNumber: "",
-    dateOfBirth: "",
-    gender: "",
-    nationality: "",
-    race: "",
-    homeAddress: "",
-    postalCode: "",
-    hasDisability: "",
-    disabilityDetails: "",
-    qualification: "",
-    institution: "",
-    yearCompleted: "",
-    overallResult: "",
-    englishResult: "",
-    mathResult: "",
-    itResult: "",
-    employer: "",
-    position: "",
-    duration: "",
-    message: "",
-  });
+const admissionSchema = z.object({
+  // Section A
+  program: z.string().min(1, "Please select a programme"),
+  nqfLevel: z.string().min(1, "NQF Level is required"),
+  modeOfStudy: z.string().min(1, "Please select mode of study"),
+  // Section B
+  fullName: z.string().min(2, "Full names are required"),
+  lastName: z.string().min(2, "Last name is required"),
+  idPassportNumber: z.string().min(5, "Valid ID/Passport number is required"),
+  dateOfBirth: z.string().min(1, "Date of birth is required"),
+  gender: z.string().min(1, "Please select gender"),
+  nationality: z.string().min(2, "Nationality is required"),
+  race: z.string().min(1, "Please select race/group"),
+  homeAddress: z.string().min(5, "Home address is required"),
+  postalCode: z.string().min(3, "Postal code is required"),
+  phone: z.string().min(10, "Valid contact number is required"),
+  email: z.string().email("Invalid email address"),
+  hasDisability: z.string().min(1, "Please select an option"),
+  disabilityDetails: z.string().optional(),
+  // Section C
+  qualification: z.string().min(1, "Please select qualification"),
+  institution: z.string().min(2, "Institution name is required"),
+  yearCompleted: z.string().min(4, "Year completed is required"),
+  overallResult: z.string().min(1, "Overall result is required"),
+  englishResult: z.string().min(1, "English result is required"),
+  mathResult: z.string().min(1, "Mathematics result is required"),
+  itResult: z.string().optional(),
+  // Section D
+  employer: z.string().optional(),
+  position: z.string().optional(),
+  duration: z.string().optional(),
+  // Additional
+  additionalInformation: z.string().optional(),
+});
 
+type AdmissionValues = z.infer<typeof admissionSchema>;
+
+const Admissions = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const form = useForm<AdmissionValues>({
+    resolver: zodResolver(admissionSchema),
+    defaultValues: {
+      program: "",
+      nqfLevel: "",
+      modeOfStudy: "",
+      fullName: "",
+      lastName: "",
+      idPassportNumber: "",
+      dateOfBirth: "",
+      gender: "",
+      nationality: "",
+      race: "",
+      homeAddress: "",
+      postalCode: "",
+      phone: "",
+      email: "",
+      hasDisability: "no",
+      disabilityDetails: "",
+      qualification: "",
+      institution: "",
+      yearCompleted: "",
+      overallResult: "",
+      englishResult: "",
+      mathResult: "",
+      itResult: "",
+      employer: "",
+      position: "",
+      duration: "",
+      additionalInformation: "",
+    },
+  });
+
+  const onSubmit = async (values: AdmissionValues) => {
     setIsSubmitting(true);
 
     try {
@@ -62,37 +105,37 @@ const Admissions = () => {
         },
         body: JSON.stringify({
           // Section A
-          program: formData.program,
-          nqfLevel: formData.nqfLevel,
-          modeOfStudy: formData.modeOfStudy,
+          program: values.program,
+          nqfLevel: values.nqfLevel,
+          modeOfStudy: values.modeOfStudy,
           // Section B
-          fullName: formData.fullName,
-          lastName: formData.lastName,
-          idPassportNumber: formData.idPassportNumber,
-          dateOfBirth: formData.dateOfBirth,
-          gender: formData.gender,
-          nationality: formData.nationality,
-          race: formData.race,
-          homeAddress: formData.homeAddress,
-          postalCode: formData.postalCode,
-          phone: formData.phone,
-          email: formData.email,
-          hasDisability: formData.hasDisability,
-          disabilityDetails: formData.disabilityDetails,
+          fullName: values.fullName,
+          lastName: values.lastName,
+          idPassportNumber: values.idPassportNumber,
+          dateOfBirth: values.dateOfBirth,
+          gender: values.gender,
+          nationality: values.nationality,
+          race: values.race,
+          homeAddress: values.homeAddress,
+          postalCode: values.postalCode,
+          phone: values.phone,
+          email: values.email,
+          hasDisability: values.hasDisability,
+          disabilityDetails: values.disabilityDetails,
           // Section C
-          qualification: formData.qualification,
-          institution: formData.institution,
-          yearCompleted: formData.yearCompleted,
-          overallResult: formData.overallResult,
-          englishResult: formData.englishResult,
-          mathResult: formData.mathResult,
-          itResult: formData.itResult,
+          qualification: values.qualification,
+          institution: values.institution,
+          yearCompleted: values.yearCompleted,
+          overallResult: values.overallResult,
+          englishResult: values.englishResult,
+          mathResult: values.mathResult,
+          itResult: values.itResult,
           // Section D
-          employer: formData.employer,
-          position: formData.position,
-          duration: formData.duration,
+          employer: values.employer,
+          position: values.position,
+          duration: values.duration,
           // Additional information
-          additionalInformation: formData.message,
+          additionalInformation: values.additionalInformation,
         }),
       });
 
@@ -103,35 +146,7 @@ const Admissions = () => {
       }
 
       toast.success("Application submitted successfully!");
-      setFormData({
-        fullName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        program: "",
-        nqfLevel: "",
-        modeOfStudy: "",
-        idPassportNumber: "",
-        dateOfBirth: "",
-        gender: "",
-        nationality: "",
-        race: "",
-        homeAddress: "",
-        postalCode: "",
-        hasDisability: "",
-        disabilityDetails: "",
-        qualification: "",
-        institution: "",
-        yearCompleted: "",
-        overallResult: "",
-        englishResult: "",
-        mathResult: "",
-        itResult: "",
-        employer: "",
-        position: "",
-        duration: "",
-        message: "",
-      });
+      form.reset();
     } catch (error: any) {
       console.error("Submission error:", error);
       toast.error(error.message || "Something went wrong. Please try again.");
@@ -159,279 +174,559 @@ const Admissions = () => {
               <span className="flex items-center gap-3"><FileText className="w-5 h-5 text-accent" /> Application Form</span>
             </AccordionTrigger>
             <AccordionContent className="pb-12 pt-4">
-              <form onSubmit={handleSubmit} className="space-y-12">
-                {/* Section A: Programme Details */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-semibold border-b pb-2 text-primary">Section A: Programme Details</h3>
-
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="program">Programme Name</Label>
-                      <Select value={formData.program} onValueChange={v => setFormData({ ...formData, program: v })}>
-                        <SelectTrigger id="program"><SelectValue placeholder="Select a programme" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="software">Software Development</SelectItem>
-                          <SelectItem value="datascience">Data Science</SelectItem>
-                          <SelectItem value="rpa">RPA & Automation</SelectItem>
-                          <SelectItem value="cloud">Cloud & AI</SelectItem>
-                          <SelectItem value="networking">Networking & Security</SelectItem>
-                          <SelectItem value="certifications">Certification Pathways</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="nqfLevel">NQF Level</Label>
-                      <Input
-                        id="nqfLevel"
-                        placeholder="Enter NQF level"
-                        value={formData.nqfLevel}
-                        onChange={e => setFormData({ ...formData, nqfLevel: e.target.value })}
-                        required
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="modeOfStudy">Mode of Study</Label>
-                    <Select value={formData.modeOfStudy} onValueChange={v => setFormData({ ...formData, modeOfStudy: v })}>
-                      <SelectTrigger id="modeOfStudy"><SelectValue placeholder="Select mode of study" /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="full-time">Full-time</SelectItem>
-                        <SelectItem value="part-time">Part-time</SelectItem>
-                        <SelectItem value="online">Online</SelectItem>
-                        <SelectItem value="blended">Blended</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                {/* Section B: Personal Information */}
-                <div className="space-y-6 pt-8">
-                  <h3 className="text-lg font-semibold border-b pb-3 text-primary">Section B: Personal Information</h3>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="fullName">Full Names (as per ID)</Label>
-                      <Input id="fullName" value={formData.fullName} onChange={e => setFormData({ ...formData, fullName: e.target.value })} required />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name / Surname</Label>
-                      <Input id="lastName" value={formData.lastName} onChange={e => setFormData({ ...formData, lastName: e.target.value })} required />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="idPassportNumber">ID / Passport Number</Label>
-                      <Input id="idPassportNumber" value={formData.idPassportNumber} onChange={e => setFormData({ ...formData, idPassportNumber: e.target.value })} required />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="dateOfBirth">Date of Birth</Label>
-                      <Input id="dateOfBirth" type="date" value={formData.dateOfBirth} onChange={e => setFormData({ ...formData, dateOfBirth: e.target.value })} required />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="gender">Gender</Label>
-                      <Select value={formData.gender} onValueChange={v => setFormData({ ...formData, gender: v })}>
-                        <SelectTrigger id="gender"><SelectValue placeholder="Select gender" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="male">Male</SelectItem>
-                          <SelectItem value="female">Female</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                          <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="nationality">Nationality</Label>
-                      <Input id="nationality" value={formData.nationality} onChange={e => setFormData({ ...formData, nationality: e.target.value })} required />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="race">Population group / Race</Label>
-                      <Select value={formData.race} onValueChange={v => setFormData({ ...formData, race: v })}>
-                        <SelectTrigger id="race"><SelectValue placeholder="Select race/group" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="african">African</SelectItem>
-                          <SelectItem value="coloured">Coloured</SelectItem>
-                          <SelectItem value="indian">Indian</SelectItem>
-                          <SelectItem value="white">White</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                          <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="postalCode">Postal Code</Label>
-                      <Input id="postalCode" value={formData.postalCode} onChange={e => setFormData({ ...formData, postalCode: e.target.value })} required />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="homeAddress">Home Address</Label>
-                    <Textarea id="homeAddress" value={formData.homeAddress} onChange={e => setFormData({ ...formData, homeAddress: e.target.value })} placeholder="Enter your full home address" rows={3} required />
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Contact Number</Label>
-                      <Input id="phone" type="tel" value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })} required />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email Address</Label>
-                      <Input id="email" type="email" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} required />
-                    </div>
-                  </div>
-
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-12">
+                  {/* Section A: Programme Details */}
                   <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="hasDisability">Do you have a disability?</Label>
-                      <Select value={formData.hasDisability} onValueChange={v => setFormData({ ...formData, hasDisability: v })}>
-                        <SelectTrigger id="hasDisability"><SelectValue placeholder="Select option" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="yes">Yes</SelectItem>
-                          <SelectItem value="no">No</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                    <h3 className="text-lg font-semibold border-b pb-2 text-primary">Section A: Programme Details</h3>
 
-                    {formData.hasDisability === "yes" && (
-                      <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-300">
-                        <Label htmlFor="disabilityDetails">Please list your disabilities</Label>
-                        <Textarea
-                          id="disabilityDetails"
-                          value={formData.disabilityDetails}
-                          onChange={e => setFormData({ ...formData, disabilityDetails: e.target.value })}
-                          placeholder="Provide details about your disability..."
-                          required
+                    <FieldGroup>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="program"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="program">Programme Name</FieldLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                  <FormControl>
+                                    <SelectTrigger id="program"><SelectValue placeholder="Select a programme" /></SelectTrigger>
+                                  </FormControl>
+                                  <SelectContent>
+                                    <SelectItem value="software">Software Development</SelectItem>
+                                    <SelectItem value="datascience">Data Science</SelectItem>
+                                    <SelectItem value="rpa">RPA & Automation</SelectItem>
+                                    <SelectItem value="cloud">Cloud & AI</SelectItem>
+                                    <SelectItem value="networking">Networking & Security</SelectItem>
+                                    <SelectItem value="certifications">Certification Pathways</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="nqfLevel"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="nqfLevel">NQF Level</FieldLabel>
+                                <FormControl>
+                                  <Input id="nqfLevel" placeholder="Enter NQF level" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
                         />
                       </div>
-                    )}
-                  </div>
-                </div>
 
-                {/* Section C: Academic History */}
-                <div className="space-y-6 pt-8">
-                  <h3 className="text-lg font-semibold border-b pb-3 text-primary">Section C: Academic History</h3>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="qualification">Qualification</Label>
-                      <Select value={formData.qualification} onValueChange={v => setFormData({ ...formData, qualification: v })}>
-                        <SelectTrigger id="qualification"><SelectValue placeholder="Select qualification" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="matric">Grade 12 / Matric</SelectItem>
-                          <SelectItem value="other">Other Qualification</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="institution">Institution</Label>
-                      <Input id="institution" value={formData.institution} onChange={e => setFormData({ ...formData, institution: e.target.value })} required />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="yearCompleted">Year Completed</Label>
-                      <Input id="yearCompleted" value={formData.yearCompleted} onChange={e => setFormData({ ...formData, yearCompleted: e.target.value })} required />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="overallResult">Result</Label>
-                      <Input id="overallResult" value={formData.overallResult} onChange={e => setFormData({ ...formData, overallResult: e.target.value })} placeholder="Overall result/average" required />
-                    </div>
+                      <FormField
+                        control={form.control}
+                        name="modeOfStudy"
+                        render={({ field }) => (
+                          <FormItem>
+                            <Field>
+                              <FieldLabel htmlFor="modeOfStudy">Mode of Study</FieldLabel>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                  <SelectTrigger id="modeOfStudy"><SelectValue placeholder="Select mode of study" /></SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  <SelectItem value="full-time">Full-time</SelectItem>
+                                  <SelectItem value="part-time">Part-time</SelectItem>
+                                  <SelectItem value="online">Online</SelectItem>
+                                  <SelectItem value="blended">Blended</SelectItem>
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </Field>
+                          </FormItem>
+                        )}
+                      />
+                    </FieldGroup>
                   </div>
 
-                  <div className="space-y-4 pt-4">
-                    <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">Subjects Passed in Matric</h4>
-                    <div className="grid md:grid-cols-3 gap-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="englishResult">English (%)</Label>
-                        <div className="relative">
-                          <Input
-                            id="englishResult"
-                            type="number"
-                            value={formData.englishResult}
-                            onChange={e => setFormData({ ...formData, englishResult: e.target.value })}
-                            className="pr-8"
-                            required
+                  {/* Section B: Personal Information */}
+                  <div className="space-y-6 pt-8">
+                    <h3 className="text-lg font-semibold border-b pb-3 text-primary">Section B: Personal Information</h3>
+
+                    <FieldGroup>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="fullName"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="fullName">Full Names (as per ID)</FieldLabel>
+                                <FormControl>
+                                  <Input id="fullName" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="lastName"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="lastName">Last Name / Surname</FieldLabel>
+                                <FormControl>
+                                  <Input id="lastName" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="idPassportNumber"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="idPassportNumber">ID / Passport Number</FieldLabel>
+                                <FormControl>
+                                  <Input id="idPassportNumber" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="dateOfBirth"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="dateOfBirth">Date of Birth</FieldLabel>
+                                <FormControl>
+                                  <Input id="dateOfBirth" type="date" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="gender"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="gender">Gender</FieldLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                  <FormControl>
+                                    <SelectTrigger id="gender"><SelectValue placeholder="Select gender" /></SelectTrigger>
+                                  </FormControl>
+                                  <SelectContent>
+                                    <SelectItem value="male">Male</SelectItem>
+                                    <SelectItem value="female">Female</SelectItem>
+                                    <SelectItem value="other">Other</SelectItem>
+                                    <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="nationality"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="nationality">Nationality</FieldLabel>
+                                <FormControl>
+                                  <Input id="nationality" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="race"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="race">Population group / Race</FieldLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                  <FormControl>
+                                    <SelectTrigger id="race"><SelectValue placeholder="Select race/group" /></SelectTrigger>
+                                  </FormControl>
+                                  <SelectContent>
+                                    <SelectItem value="african">African</SelectItem>
+                                    <SelectItem value="coloured">Coloured</SelectItem>
+                                    <SelectItem value="indian">Indian</SelectItem>
+                                    <SelectItem value="white">White</SelectItem>
+                                    <SelectItem value="other">Other</SelectItem>
+                                    <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="postalCode"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="postalCode">Postal Code</FieldLabel>
+                                <FormControl>
+                                  <Input id="postalCode" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <FormField
+                        control={form.control}
+                        name="homeAddress"
+                        render={({ field }) => (
+                          <FormItem>
+                            <Field>
+                              <FieldLabel htmlFor="homeAddress">Home Address</FieldLabel>
+                              <FormControl>
+                                <Textarea id="homeAddress" placeholder="Enter your full home address" rows={3} {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </Field>
+                          </FormItem>
+                        )}
+                      />
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="phone"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="phone">Contact Number</FieldLabel>
+                                <FormControl>
+                                  <Input id="phone" type="tel" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="email"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="email">Email Address</FieldLabel>
+                                <FormControl>
+                                  <Input id="email" type="email" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <div className="space-y-4">
+                        <FormField
+                          control={form.control}
+                          name="hasDisability"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="hasDisability">Do you have a disability?</FieldLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                  <FormControl>
+                                    <SelectTrigger id="hasDisability"><SelectValue placeholder="Select option" /></SelectTrigger>
+                                  </FormControl>
+                                  <SelectContent>
+                                    <SelectItem value="yes">Yes</SelectItem>
+                                    <SelectItem value="no">No</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+
+                        {form.watch("hasDisability") === "yes" && (
+                          <FormField
+                            control={form.control}
+                            name="disabilityDetails"
+                            render={({ field }) => (
+                              <FormItem className="animate-in fade-in slide-in-from-top-2 duration-300">
+                                <Field>
+                                  <FieldLabel htmlFor="disabilityDetails">Please list your disabilities</FieldLabel>
+                                  <FormControl>
+                                    <Textarea
+                                      id="disabilityDetails"
+                                      placeholder="Provide details about your disability..."
+                                      {...field}
+                                    />
+                                  </FormControl>
+                                  <FormMessage />
+                                </Field>
+                              </FormItem>
+                            )}
                           />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
+                        )}
+                      </div>
+                    </FieldGroup>
+                  </div>
+
+                  {/* Section C: Academic History */}
+                  <div className="space-y-6 pt-8">
+                    <h3 className="text-lg font-semibold border-b pb-3 text-primary">Section C: Academic History</h3>
+
+                    <FieldGroup>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="qualification"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="qualification">Qualification</FieldLabel>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                  <FormControl>
+                                    <SelectTrigger id="qualification"><SelectValue placeholder="Select qualification" /></SelectTrigger>
+                                  </FormControl>
+                                  <SelectContent>
+                                    <SelectItem value="matric">Grade 12 / Matric</SelectItem>
+                                    <SelectItem value="other">Other Qualification</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="institution"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="institution">Institution</FieldLabel>
+                                <FormControl>
+                                  <Input id="institution" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="yearCompleted"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="yearCompleted">Year Completed</FieldLabel>
+                                <FormControl>
+                                  <Input id="yearCompleted" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="overallResult"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="overallResult">Result</FieldLabel>
+                                <FormControl>
+                                  <Input id="overallResult" placeholder="Overall result/average" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <div className="space-y-4 pt-4">
+                        <h4 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">Subjects Passed in Matric</h4>
+                        <div className="grid md:grid-cols-3 gap-6">
+                          <FormField
+                            control={form.control}
+                            name="englishResult"
+                            render={({ field }) => (
+                              <FormItem>
+                                <Field>
+                                  <FieldLabel htmlFor="englishResult">English (%)</FieldLabel>
+                                  <div className="relative">
+                                    <FormControl>
+                                      <Input id="englishResult" type="number" className="pr-8" {...field} />
+                                    </FormControl>
+                                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
+                                  </div>
+                                  <FormMessage />
+                                </Field>
+                              </FormItem>
+                            )}
+                          />
+                          <FormField
+                            control={form.control}
+                            name="mathResult"
+                            render={({ field }) => (
+                              <FormItem>
+                                <Field>
+                                  <FieldLabel htmlFor="mathResult">Mathematics (%)</FieldLabel>
+                                  <div className="relative">
+                                    <FormControl>
+                                      <Input id="mathResult" type="number" className="pr-8" {...field} />
+                                    </FormControl>
+                                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
+                                  </div>
+                                  <FormMessage />
+                                </Field>
+                              </FormItem>
+                            )}
+                          />
+                          <FormField
+                            control={form.control}
+                            name="itResult"
+                            render={({ field }) => (
+                              <FormItem>
+                                <Field>
+                                  <FieldLabel htmlFor="itResult">Computer Technology / IT (%)</FieldLabel>
+                                  <div className="relative">
+                                    <FormControl>
+                                      <Input id="itResult" type="number" placeholder="If applicable" className="pr-8" {...field} />
+                                    </FormControl>
+                                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
+                                  </div>
+                                  <FormMessage />
+                                </Field>
+                              </FormItem>
+                            )}
+                          />
                         </div>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="mathResult">Mathematics (%)</Label>
-                        <div className="relative">
-                          <Input
-                            id="mathResult"
-                            type="number"
-                            value={formData.mathResult}
-                            onChange={e => setFormData({ ...formData, mathResult: e.target.value })}
-                            className="pr-8"
-                            required
-                          />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
-                        </div>
+                    </FieldGroup>
+                  </div>
+
+                  {/* Section D: Employment History */}
+                  <div className="space-y-6 pt-8">
+                    <h3 className="text-lg font-semibold border-b pb-3 text-primary">Section D: Employment History (if applicable)</h3>
+
+                    <FieldGroup>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <FormField
+                          control={form.control}
+                          name="employer"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="employer">Employer</FieldLabel>
+                                <FormControl>
+                                  <Input id="employer" placeholder="Company name" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
+                        <FormField
+                          control={form.control}
+                          name="position"
+                          render={({ field }) => (
+                            <FormItem>
+                              <Field>
+                                <FieldLabel htmlFor="position">Position</FieldLabel>
+                                <FormControl>
+                                  <Input id="position" placeholder="Your job title" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                              </Field>
+                            </FormItem>
+                          )}
+                        />
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="itResult">Computer Technology / IT (%)</Label>
-                        <div className="relative">
-                          <Input
-                            id="itResult"
-                            type="number"
-                            value={formData.itResult}
-                            onChange={e => setFormData({ ...formData, itResult: e.target.value })}
-                            placeholder="If applicable"
-                            className="pr-8"
-                          />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground">%</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Section D: Employment History */}
-                <div className="space-y-6 pt-8">
-                  <h3 className="text-lg font-semibold border-b pb-3 text-primary">Section D: Employment History (if applicable)</h3>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="employer">Employer</Label>
-                      <Input id="employer" value={formData.employer} onChange={e => setFormData({ ...formData, employer: e.target.value })} placeholder="Company name" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="position">Position</Label>
-                      <Input id="position" value={formData.position} onChange={e => setFormData({ ...formData, position: e.target.value })} placeholder="Your job title" />
-                    </div>
+                      <FormField
+                        control={form.control}
+                        name="duration"
+                        render={({ field }) => (
+                          <FormItem>
+                            <Field>
+                              <FieldLabel htmlFor="duration">Duration</FieldLabel>
+                              <FormControl>
+                                <Input id="duration" placeholder="e.g., 2 years" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </Field>
+                          </FormItem>
+                        )}
+                      />
+                    </FieldGroup>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="duration">Duration</Label>
-                    <Input id="duration" value={formData.duration} onChange={e => setFormData({ ...formData, duration: e.target.value })} placeholder="e.g., 2 years" />
+                  <div className="space-y-6 pt-8">
+                    <h3 className="text-lg font-semibold border-b pb-3 text-primary">Additional Information</h3>
+                    <FieldGroup>
+                      <FormField
+                        control={form.control}
+                        name="additionalInformation"
+                        render={({ field }) => (
+                          <FormItem>
+                            <Field>
+                              <FieldLabel htmlFor="additionalInformation">Anything else you'd like us to know?</FieldLabel>
+                              <FormControl>
+                                <Textarea id="additionalInformation" placeholder="Tell us about yourself..." rows={4} {...field} />
+                              </FormControl>
+                              <FormMessage />
+                            </Field>
+                          </FormItem>
+                        )}
+                      />
+                    </FieldGroup>
                   </div>
-                </div>
-
-                <div className="space-y-6 pt-8">
-                  <h3 className="text-lg font-semibold border-b pb-3 text-primary">Additional Information</h3>
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Anything else you'd like us to know?</Label>
-                    <Textarea id="message" value={formData.message} onChange={e => setFormData({ ...formData, message: e.target.value })} placeholder="Tell us about yourself..." rows={4} />
-                  </div>
-                </div>
-                <Button
-                  type="submit"
-                  className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? "Submitting..." : "Submit Application"}
-                </Button>
-              </form>
+                  <Button
+                    type="submit"
+                    className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Submitting..." : "Submit Application"}
+                  </Button>
+                </form>
+              </Form>
             </AccordionContent>
           </AccordionItem>
 

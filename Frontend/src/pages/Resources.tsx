@@ -118,7 +118,7 @@ const Resources = () => {
                   </div>
                 ))}
               </div>
-              <Button className="mt-4 bg-primary hover:bg-primary/90 text-primary-foreground">
+              <Button className="mt-4 bg-primary hover:bg-accent hover:text-primary-foreground text-primary-foreground transition-colors">
                 Access Library Portal
               </Button>
             </AccordionContent>

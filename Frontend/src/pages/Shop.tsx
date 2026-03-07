@@ -40,7 +40,7 @@ const Shop = () => {
                   <span className="text-lg font-bold text-foreground">${p.price}</span>
                   <Button
                     size="sm"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                    className="bg-primary hover:bg-accent hover:text-primary-foreground text-primary-foreground transition-colors"
                     onClick={() => toast.success(`${p.name} added to cart!`)}
                   >
                     Add to Cart

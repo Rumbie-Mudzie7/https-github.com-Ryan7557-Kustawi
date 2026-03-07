@@ -41,7 +41,7 @@ const About = () => {
             </AccordionTrigger>
             <AccordionContent className="text-muted-foreground leading-relaxed space-y-6 pb-6 pt-2">
               <div className="border-b pb-6">
-                <h3 className="font-display font-bold text-foreground text-2xl mb-4">The Valley of Blessings (TVoB)</h3>
+                <h3 className="font-display font-bold text-foreground text-2xl mb-4">Kustawi Institute of Technology</h3>
 
                 <div className="space-y-4">
                   <div>
@@ -51,7 +51,7 @@ const About = () => {
 
                   <div className="pt-4">
                     <h4 className="font-display font-semibold text-primary text-xl mb-2">Mission Statement</h4>
-                    <p className="mb-4 font-medium italic">The Valley of Blessings (TVoB) exists to empower women and youth from marginalized communities by:</p>
+                    <p className="mb-4 font-medium italic">Kustawi Institute of Technology exists to empower women and youth from marginalized communities by:</p>
                     <ul className="list-disc list-inside space-y-3 marker:text-accent">
                       <li>Delivering QCTO-accredited, industry-aligned IT qualifications at NQF Level 5 - 6.</li>
                       <li>Bridging the digital divide through accessible, high-quality training in Software Development, Data Science, and Robotic Process Automation, AI, Cybersecurity as the industry demands.</li>

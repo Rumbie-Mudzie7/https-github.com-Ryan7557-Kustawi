@@ -1,16 +1,18 @@
 import { Link } from "react-router-dom";
-import { GraduationCap, Users, BookOpen, Award, ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { Card, CardContent } from "@/components/ui/card";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faChartSimple, faMicrochip, faChartLine, faSchool } from "@fortawesome/free-solid-svg-icons";
 import heroStudents from "@/assets/hero-students.jpg";
 
 const stats = [
-  { icon: GraduationCap, label: "Students Enrolled", value: "5,000+" },
-  { icon: Users, label: "Expert Faculty", value: "120+" },
-  { icon: BookOpen, label: "Programs Offered", value: "25+" },
-  { icon: Award, label: "Industry Partners", value: "50+" },
+  { icon: faChartSimple, label: "The world of work is changing rapidly", value: "Growth" },
+  { icon: faMicrochip, label: "Technology and AI are no longer optional skills", value: "Technology" },
+  { icon: faChartLine, label: "Early exposure builds confidence and adaptability", value: "Confidence" },
+  { icon: faSchool, label: "Schools play a critical role in future readiness", value: "Education" },
 ];
 
 const programs = [
@@ -35,7 +37,7 @@ const Index = () => {
       <section className="relative h-[85vh] min-h-[500px] flex items-center">
         <div className="absolute inset-0">
           <img src={heroStudents} alt="Students at Green Oak Campus" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 hero-gradient opacity-80" />
+          <div className="absolute inset-0 bg-black/80" />
         </div>
         <div className="relative container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -43,13 +45,13 @@ const Index = () => {
               Bridging the Digital Skills Gap. Empowering Previously Disadvantaged Talent.
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 font-body max-w-2xl mx-auto">
-              The Valley of Blessings (TVoB) is a QCTO-accredited digital skills institution equipping women and youth with industry-relevant IT qualifications that lead to employment, entrepreneurship, and participation in the digital economy.
+              Kustawi Institute of Technology is a QCTO-accredited digital skills institution equipping women and youth with industry-relevant IT qualifications that lead to employment, entrepreneurship, and participation in the digital economy.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base px-8">
+              <Button asChild size="lg" className="bg-primary hover:bg-accent hover:text-primary-foreground text-primary-foreground font-semibold text-base px-8 transition-colors">
                 <Link to="/admissions#apply">Apply Now</Link>
               </Button>
-              <Button asChild size="lg" className="bg-primary-foreground/20 border-2 border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground/30 text-base px-8 backdrop-blur-sm">
+              <Button asChild size="lg" className="bg-white/10 border-2 border-white/20 text-white hover:bg-white/20 text-base px-8 backdrop-blur-sm">
                 <Link to="/programs">Explore Programs</Link>
               </Button>
             </div>
@@ -63,7 +65,7 @@ const Index = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
-                <s.icon className="w-8 h-8 text-accent mx-auto mb-2" />
+                <FontAwesomeIcon icon={s.icon} className="w-8 h-8 text-accent mx-auto mb-2 block" />
                 <div className="text-3xl font-display font-bold text-foreground">{s.value}</div>
                 <div className="text-sm text-muted-foreground">{s.label}</div>
               </div>
@@ -95,7 +97,7 @@ const Index = () => {
             ))}
           </div>
           <div className="text-center mt-10">
-            <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+            <Button asChild variant="outline" className="border-primary text-primary hover:bg-accent hover:border-accent hover:text-primary-foreground transition-colors">
               <Link to="/programs">View All Programs</Link>
             </Button>
           </div>
@@ -108,11 +110,11 @@ const Index = () => {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">Upcoming Events</h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              Stay updated with the latest workshops, hackathons, and networking opportunities at TVoB.
+              Stay updated with the latest workshops, hackathons, and networking opportunities at Kustawi.
             </p>
           </div>
 
-          <div className="relative px-12">
+          <div className="relative px-12 py-12">
             <Carousel
               opts={{
                 align: "start",
@@ -125,13 +127,13 @@ const Index = () => {
               ]}
               className="w-full"
             >
-              <CarouselContent>
+              <CarouselContent className="pb-6">
                 {events.map((event, index) => (
-                  <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                  <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3 pb-4">
                     <Card className="border-none shadow-md overflow-hidden group hover:shadow-xl transition-all duration-300 h-full">
-                      <div className="h-3 bg-accent" />
+                      <div className="h-3 bg-primary" />
                       <CardContent className="p-6 text-center">
-                        <div className="flex items-center justify-center gap-2 text-accent font-semibold mb-3">
+                        <div className="flex items-center justify-center gap-2 text-primary font-semibold mb-3">
                           <Calendar className="w-4 h-4" />
                           <span className="text-sm">{event.date}</span>
                         </div>
@@ -141,7 +143,7 @@ const Index = () => {
                         <p className="text-muted-foreground text-sm line-clamp-2 mb-4 mx-auto max-w-[250px]">
                           {event.desc}
                         </p>
-                        <Button variant="link" className="p-0 h-auto text-primary font-semibold flex items-center gap-1 mx-auto text-center">
+                        <Button variant="link" className="p-0 h-auto text-primary hover:text-accent font-semibold flex items-center gap-1 mx-auto text-center transition-colors">
                           Register Now <ArrowRight className="w-4 h-4" />
                         </Button>
                       </CardContent>
@@ -149,21 +151,21 @@ const Index = () => {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="-left-4 lg:-left-12 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground" />
-              <CarouselNext className="-right-4 lg:-right-12 border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground" />
+              <CarouselPrevious className="-left-4 lg:-left-12 border-primary/20 text-primary hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors" />
+              <CarouselNext className="-right-4 lg:-right-12 border-primary/20 text-primary hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors" />
             </Carousel>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="hero-gradient py-16">
+      <section className="bg-secondary py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-primary-foreground mb-4">Ready to Start Your Journey?</h2>
           <p className="text-primary-foreground/70 mb-8 max-w-lg mx-auto">
             Applications for the upcoming semester are now open. Take the first step toward your tech career.
           </p>
-          <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-10">
+          <Button asChild size="lg" className="bg-primary hover:bg-accent hover:text-primary-foreground text-primary-foreground font-semibold px-10 transition-colors">
             <Link to="/admissions#apply">Apply Now</Link>
           </Button>
         </div>
