@@ -166,22 +166,22 @@ const Contact = () => {
                 <div className="h-64 bg-muted flex items-center justify-center">
                   <div className="text-center">
                     <MapPin className="w-10 h-10 text-accent mx-auto mb-2" />
-                    <p className="text-sm text-muted-foreground">213 Voortrekker Road, Krugersdorp</p>
-                    <p className="text-xs text-muted-foreground">South Africa</p>
+                    <p className="text-sm text-muted-foreground">Chitungwiza Harare</p>
+                    <p className="text-xs text-muted-foreground">Zimbabwe</p>
                   </div>
                 </div>
                 <div className="p-4 space-y-3 text-sm">
                   <div className="flex items-center gap-3">
                     <MapPin className="w-4 h-4 text-accent shrink-0" />
-                    <span>213 Voortrekker Road, Krugersdorp, South Africa</span>
+                    <span>Chitungwiza Harare Zimbabwe</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone className="w-4 h-4 text-accent shrink-0" />
-                    <span>+27 83 708 2515</span>
+                    <span>0777996402</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-accent shrink-0" />
-                    <span>info@kustawi.co.za</span>
+                    <span>info@kit.ac.zw</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Clock className="w-4 h-4 text-accent shrink-0" />

@@ -57,15 +57,15 @@ const Footer = () => {
             <div className="space-y-3 text-sm text-primary-foreground/70">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-secondary" />
-                <span>213 Voortrekker Road, Krugersdorp, South Africa</span>
+                <span>Chitungwiza Harare Zimbabwe</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-secondary" />
-                <span>+27 83 708 2515</span>
+                <span>0777996402</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-secondary" />
-                <span>info@kustawi.co.za</span>
+                <span>info@kit.ac.zw</span>
               </div>
             </div>
           </div>
