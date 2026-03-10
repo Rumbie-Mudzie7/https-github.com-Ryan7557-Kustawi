@@ -15,43 +15,48 @@
     --popover: 40 15% 97%;
     --popover-foreground: 32 100% 17%;
 
-    --primary: 132 78% 33%;
+    --primary: 32 100% 17%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 32 100% 17%;
+    --secondary: 132 78% 33%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 66 30% 90%;
     --muted-foreground: 32 40% 35%;
 
     --accent: 32 100% 35%;
-    --accent-foreground: 32 100% 17%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 40 15% 85%;
     --input: 40 15% 85%;
-    --ring: 132 78% 33%;
+    --ring: 32 100% 17%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 132 78% 20%;
+    --sidebar-background: 32 100% 10%;
     --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 132 78% 33%;
+    --sidebar-primary: 32 100% 17%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 132 78% 28%;
+    --sidebar-accent: 32 100% 25%;
     --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 132 60% 25%;
+    --sidebar-border: 32 100% 15%;
     --sidebar-ring: 44 93% 49%;
 
     /* Custom tokens */
-    --primary-light: 132 50% 45%;
-    --primary-dark: 132 90% 25%;
-    --secondary-light: 32 60% 30%;
+    --primary-light: 32 60% 50%;
+    --primary-dark: 32 100% 25%;
+    --secondary-light: 132 50% 45%;
     --lime: 132 80% 45%;
-    --hero-gradient: linear-gradient(135deg, hsl(132 78% 33%) 0%, hsl(132 78% 45%) 50%, hsl(132 90% 20%) 100%);
-    --warm-overlay: linear-gradient(180deg, hsl(132 78% 33% / 0.1) 0%, hsl(40 15% 97% / 0) 100%);
+    --hero-gradient: hsl(132 78% 33%);
+    --warm-overlay: hsl(32 100% 17% / 0.1);
+
+    /* Glossy effect tokens */
+    --glossy-gradient-primary: linear-gradient(135deg, hsl(32 100% 25%) 0%, hsl(32 100% 35%) 50%, hsl(32 100% 25%) 100%);
+    --glossy-gradient-secondary: linear-gradient(135deg, hsl(132 78% 33%) 0%, hsl(132 78% 40%) 50%, hsl(132 78% 33%) 100%);
+    --glossy-gradient-accent: linear-gradient(135deg, hsl(32 100% 35%) 0%, hsl(32 100% 45%) 50%, hsl(32 100% 35%) 100%);
   }
 
   .dark {
@@ -108,8 +113,38 @@
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    background: hsl(var(--primary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+  }
+
+  /* Glossy effects */
+  .glossy-primary {
+    background: var(--glossy-gradient-primary);
+    background-size: 200% 200%;
+  }
+
+  .glossy-secondary {
+    background: var(--glossy-gradient-secondary);
+    background-size: 200% 200%;
+  }
+
+  .glossy-accent {
+    background: var(--glossy-gradient-accent);
+    background-size: 200% 200%;
+  }
+
+  .glossy-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    pointer-events: none;
+    border-radius: inherit;
   }
 }

@@ -48,7 +48,7 @@ const Index = () => {
               Kustawi Institute of Technology is a QCTO-accredited digital skills institution equipping women and youth with industry-relevant IT qualifications that lead to employment, entrepreneurship, and participation in the digital economy.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button asChild size="lg" className="bg-primary hover:bg-accent hover:text-primary-foreground text-primary-foreground font-semibold text-base px-8 transition-colors">
+              <Button asChild size="lg" className="bg-primary hover:bg-secondary hover:text-primary-foreground text-primary-foreground font-semibold text-base px-8 transition-colors">
                 <Link to="/admissions#apply">Apply Now</Link>
               </Button>
               <Button asChild size="lg" className="bg-white/10 border-2 border-white/20 text-white hover:bg-white/20 text-base px-8 backdrop-blur-sm">
@@ -97,7 +97,7 @@ const Index = () => {
             ))}
           </div>
           <div className="text-center mt-10">
-            <Button asChild variant="outline" className="border-primary text-primary hover:bg-accent hover:border-accent hover:text-primary-foreground transition-colors">
+            <Button asChild variant="outline" className="border-primary text-primary hover:bg-secondary hover:border-secondary hover:text-primary-foreground transition-colors">
               <Link to="/programs">View All Programs</Link>
             </Button>
           </div>
@@ -143,7 +143,7 @@ const Index = () => {
                         <p className="text-muted-foreground text-sm line-clamp-2 mb-4 mx-auto max-w-[250px]">
                           {event.desc}
                         </p>
-                        <Button variant="link" className="p-0 h-auto text-primary hover:text-accent font-semibold flex items-center gap-1 mx-auto text-center transition-colors">
+                        <Button variant="link" className="p-0 h-auto text-primary hover:text-secondary font-semibold flex items-center gap-1 mx-auto text-center transition-colors">
                           Register Now <ArrowRight className="w-4 h-4" />
                         </Button>
                       </CardContent>
@@ -165,7 +165,7 @@ const Index = () => {
           <p className="text-primary-foreground/70 mb-8 max-w-lg mx-auto">
             Applications for the upcoming semester are now open. Take the first step toward your tech career.
           </p>
-          <Button asChild size="lg" className="bg-primary hover:bg-accent hover:text-primary-foreground text-primary-foreground font-semibold px-10 transition-colors">
+          <Button asChild size="lg" className="bg-primary hover:bg-secondary hover:text-primary-foreground text-primary-foreground font-semibold px-10 transition-colors">
             <Link to="/admissions#apply">Apply Now</Link>
           </Button>
         </div>

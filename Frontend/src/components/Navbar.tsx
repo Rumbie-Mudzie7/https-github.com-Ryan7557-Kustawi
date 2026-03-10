@@ -10,6 +10,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { useAppStore } from "@/store";
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -67,12 +68,12 @@ const navItems = [
 ];
 
 const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { isMobileMenuOpen, setIsMobileMenuOpen } = useAppStore();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const location = useLocation();
 
   return (
-    <nav className="bg-secondary sticky top-0 z-50 shadow-lg">
+    <nav className="bg-primary-dark glossy-overlay sticky top-0 z-50 shadow-lg">
       <div className="max-w-[1600px] mx-auto flex items-center justify-between py-3 px-4">
         <Link to="/" className="flex items-center">
           <img
@@ -91,8 +92,8 @@ const Navbar = () => {
                   {item.children ? (
                     <>
                       <NavigationMenuTrigger
-                        className={`bg-transparent text-primary-foreground/80 hover:text-primary-foreground hover:bg-accent data-[state=open]:text-primary-foreground data-[state=open]:bg-accent/80 transition-colors ${location.pathname === item.path
-                          ? "bg-accent/20 text-accent font-bold"
+                        className={`bg-transparent text-primary-foreground/80 hover:text-primary-foreground hover:bg-secondary data-[state=open]:text-primary-foreground data-[state=open]:bg-secondary/80 transition-colors ${location.pathname === item.path
+                          ? "bg-secondary/20 text-secondary font-bold"
                           : ""
                           }`}
                       >
@@ -105,7 +106,7 @@ const Navbar = () => {
                               <NavigationMenuLink asChild>
                                 <Link
                                   to={child.path}
-                                  className="block px-4 py-2 text-sm text-popover-foreground hover:bg-accent hover:text-primary-foreground transition-colors rounded-md"
+                                  className="block px-4 py-2 text-sm text-popover-foreground hover:bg-secondary hover:text-primary-foreground transition-colors rounded-md"
                                 >
                                   {child.label}
                                 </Link>
@@ -118,8 +119,8 @@ const Navbar = () => {
                   ) : (
                     <Link to={item.path}>
                       <NavigationMenuLink
-                        className={`${navigationMenuTriggerStyle()} bg-transparent text-primary-foreground/80 hover:text-primary-foreground hover:bg-accent transition-colors ${location.pathname === item.path
-                          ? "bg-accent/20 text-accent font-bold"
+                        className={`${navigationMenuTriggerStyle()} bg-transparent text-primary-foreground/80 hover:text-primary-foreground hover:bg-secondary transition-colors ${location.pathname === item.path
+                          ? "bg-secondary/20 text-secondary font-bold"
                           : ""
                           }`}
                       >
@@ -135,25 +136,25 @@ const Navbar = () => {
 
         {/* Mobile toggle */}
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="lg:hidden text-primary-foreground p-2"
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
       {/* Mobile Nav */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-secondary border-t border-primary-light/20 max-h-[80vh] overflow-y-auto">
+      {isMobileMenuOpen && (
+        <div className="lg:hidden bg-primary border-t border-primary-light/20 max-h-[80vh] overflow-y-auto">
           {navItems.map((item) => (
             <div key={item.label}>
               <div className="flex items-center justify-between">
                 <Link
                   to={item.path}
-                  onClick={() => !item.children && setMobileOpen(false)}
+                  onClick={() => !item.children && setIsMobileMenuOpen(false)}
                   className={`block px-4 py-3 text-sm font-medium flex-1 transition-colors ${location.pathname === item.path
-                    ? "text-accent bg-accent/10"
-                    : "text-primary-foreground/80 hover:bg-accent hover:text-primary-foreground"
+                    ? "text-secondary bg-secondary/10"
+                    : "text-primary-foreground/80 hover:bg-secondary hover:text-primary-foreground"
                     }`}
                 >
                   {item.label}
@@ -175,15 +176,15 @@ const Navbar = () => {
                 )}
               </div>
               {item.children && openDropdown === item.label && (
-                <div className="bg-secondary/80 pl-6">
+                <div className="bg-primary/80 pl-6">
                   {item.children.map((child) => (
                     <Link
                       key={child.label}
                       to={child.path}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={() => setIsMobileMenuOpen(false)}
                       className={`block px-4 py-2 text-sm transition-colors ${location.pathname === child.path
-                        ? "text-accent font-bold"
-                        : "text-primary-foreground/60 hover:bg-accent hover:text-primary-foreground"
+                        ? "text-secondary font-bold"
+                        : "text-primary-foreground/60 hover:bg-secondary hover:text-primary-foreground"
                         }`}
                     >
                       {child.label}

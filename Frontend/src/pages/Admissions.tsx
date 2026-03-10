@@ -720,7 +720,7 @@ const Admissions = () => {
                   </div>
                   <Button
                     type="submit"
-                    className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8"
+                    className="bg-primary hover:bg-secondary hover:text-primary-foreground text-primary-foreground font-semibold px-8 transition-colors"
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? "Submitting..." : "Submit Application"}
