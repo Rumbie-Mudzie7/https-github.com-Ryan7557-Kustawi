@@ -73,14 +73,15 @@ const Navbar = () => {
   const location = useLocation();
 
   return (
-    <nav className="bg-primary-dark glossy-overlay sticky top-0 z-50 shadow-lg">
+    <nav className="bg-white sticky top-0 z-50 shadow-sm border-b border-border">
       <div className="max-w-[1600px] mx-auto flex items-center justify-between py-3 px-4">
-        <Link to="/" className="flex items-center">
+        <Link to="/" className="flex items-center gap-3 hover:opacity-90 transition-opacity">
           <img
             src="/logo.png"
             alt="Kustawi Institute of Technology"
-            className="h-32 w-auto object-contain"
+            className="h-16 w-auto object-contain"
           />
+          <span className="font-display font-bold text-xl tracking-tight text-primary leading-tight">Kustawi Institute of Technology</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -92,8 +93,8 @@ const Navbar = () => {
                   {item.children ? (
                     <>
                       <NavigationMenuTrigger
-                        className={`bg-transparent text-primary-foreground/80 hover:text-primary-foreground hover:bg-secondary data-[state=open]:text-primary-foreground data-[state=open]:bg-secondary/80 transition-colors ${location.pathname === item.path
-                          ? "bg-secondary/20 text-secondary font-bold"
+                        className={`bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 data-[state=open]:text-secondary data-[state=open]:bg-secondary/10 transition-colors ${location.pathname === item.path
+                          ? "bg-secondary/10 text-secondary font-bold"
                           : ""
                           }`}
                       >
@@ -106,7 +107,7 @@ const Navbar = () => {
                               <NavigationMenuLink asChild>
                                 <Link
                                   to={child.path}
-                                  className="block px-4 py-2 text-sm text-popover-foreground hover:bg-secondary hover:text-primary-foreground transition-colors rounded-md"
+                                  className="block px-4 py-2 text-sm text-primary hover:bg-secondary/10 hover:text-secondary transition-colors rounded-md"
                                 >
                                   {child.label}
                                 </Link>
@@ -119,8 +120,8 @@ const Navbar = () => {
                   ) : (
                     <Link to={item.path}>
                       <NavigationMenuLink
-                        className={`${navigationMenuTriggerStyle()} bg-transparent text-primary-foreground/80 hover:text-primary-foreground hover:bg-secondary transition-colors ${location.pathname === item.path
-                          ? "bg-secondary/20 text-secondary font-bold"
+                        className={`${navigationMenuTriggerStyle()} bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 transition-colors ${location.pathname === item.path
+                          ? "bg-secondary/10 text-secondary font-bold"
                           : ""
                           }`}
                       >
@@ -137,7 +138,7 @@ const Navbar = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden text-primary-foreground p-2"
+          className="lg:hidden text-primary p-2 hover:bg-secondary/10 rounded-md transition-colors"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -145,7 +146,7 @@ const Navbar = () => {
 
       {/* Mobile Nav */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-primary border-t border-primary-light/20 max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden bg-white border-t border-border max-h-[80vh] overflow-y-auto">
           {navItems.map((item) => (
             <div key={item.label}>
               <div className="flex items-center justify-between">
@@ -154,7 +155,7 @@ const Navbar = () => {
                   onClick={() => !item.children && setIsMobileMenuOpen(false)}
                   className={`block px-4 py-3 text-sm font-medium flex-1 transition-colors ${location.pathname === item.path
                     ? "text-secondary bg-secondary/10"
-                    : "text-primary-foreground/80 hover:bg-secondary hover:text-primary-foreground"
+                    : "text-primary hover:bg-secondary/10 hover:text-secondary"
                     }`}
                 >
                   {item.label}
@@ -166,7 +167,7 @@ const Navbar = () => {
                         openDropdown === item.label ? null : item.label
                       )
                     }
-                    className="px-4 py-3 text-primary-foreground/60 w-12 flex justify-center items-center"
+                    className="px-4 py-3 text-primary w-12 flex justify-center items-center hover:bg-secondary/10 hover:text-secondary transition-colors"
                   >
                     <ChevronDown
                       className={`w-4 h-4 transition-transform ${openDropdown === item.label ? "rotate-180" : ""
@@ -176,7 +177,7 @@ const Navbar = () => {
                 )}
               </div>
               {item.children && openDropdown === item.label && (
-                <div className="bg-primary/80 pl-6">
+                <div className="bg-muted/30 pl-6 border-l-2 border-secondary/20 ml-4 mb-2">
                   {item.children.map((child) => (
                     <Link
                       key={child.label}
@@ -184,7 +185,7 @@ const Navbar = () => {
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={`block px-4 py-2 text-sm transition-colors ${location.pathname === child.path
                         ? "text-secondary font-bold"
-                        : "text-primary-foreground/60 hover:bg-secondary hover:text-primary-foreground"
+                        : "text-primary hover:bg-secondary/10 hover:text-secondary"
                         }`}
                     >
                       {child.label}

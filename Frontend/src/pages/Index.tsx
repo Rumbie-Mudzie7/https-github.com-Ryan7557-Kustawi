@@ -37,7 +37,7 @@ const Index = () => {
       <section className="relative h-[85vh] min-h-[500px] flex items-center">
         <div className="absolute inset-0">
           <img src={heroStudents} alt="Students at Green Oak Campus" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/80" />
+          <div className="absolute inset-0 bg-black/45" />
         </div>
         <div className="relative container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
@@ -45,7 +45,7 @@ const Index = () => {
               Bridging the Digital Skills Gap. Empowering Previously Disadvantaged Talent.
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 font-body max-w-2xl mx-auto">
-              Kustawi Institute of Technology is a QCTO-accredited digital skills institution equipping women and youth with industry-relevant IT qualifications that lead to employment, entrepreneurship, and participation in the digital economy.
+              Kustawi Institute of Technology is an Accredited digital skills institution equipping women and youth with industry-relevant IT qualifications that lead to employment, entrepreneurship, and participation in the digital economy.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button asChild size="lg" className="bg-primary hover:bg-secondary hover:text-primary-foreground text-primary-foreground font-semibold text-base px-8 transition-colors">
