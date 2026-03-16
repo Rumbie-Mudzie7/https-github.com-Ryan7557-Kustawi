@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/animate-ui/components/buttons/button";
 import { ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
 

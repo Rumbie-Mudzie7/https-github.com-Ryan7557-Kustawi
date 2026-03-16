@@ -152,7 +152,7 @@ const Navbar = () => {
               <div className="flex items-center justify-between">
                 <Link
                   to={item.path}
-                  onClick={() => !item.children && setIsMobileMenuOpen(false)}
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className={`block px-4 py-3 text-sm font-medium flex-1 transition-colors ${location.pathname === item.path
                     ? "text-secondary bg-secondary/10"
                     : "text-primary hover:bg-secondary/10 hover:text-secondary"
