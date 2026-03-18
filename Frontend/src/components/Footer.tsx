@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFacebook, faInstagram, faLinkedin, faXTwitter } from "@fortawesome/free-brands-svg-icons";
+import { faFacebook, faInstagram, faLinkedin, faXTwitter, faTiktok } from "@fortawesome/free-brands-svg-icons";
 
 const Footer = () => {
   return (
@@ -26,11 +26,14 @@ const Footer = () => {
               <a href="#" className="text-primary-foreground/60 hover:text-secondary transition-colors">
                 <FontAwesomeIcon icon={faInstagram} className="w-5 h-5" />
               </a>
-              <a href="#" className="text-primary-foreground/60 hover:text-secondary transition-colors">
+              <a href="https://www.linkedin.com/company/kustawi-institute-of-technology/" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-secondary transition-colors">
                 <FontAwesomeIcon icon={faLinkedin} className="w-5 h-5" />
               </a>
               <a href="#" className="text-primary-foreground/60 hover:text-secondary transition-colors">
                 <FontAwesomeIcon icon={faXTwitter} className="w-5 h-5" />
+              </a>
+              <a href="https://www.tiktok.com/@kustawi6?_r=1&_t=ZS-94ni0wgQQ8W" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-secondary transition-colors">
+                <FontAwesomeIcon icon={faTiktok} className="w-5 h-5" />
               </a>
             </div>
           </div>
