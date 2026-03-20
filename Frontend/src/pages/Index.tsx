@@ -6,7 +6,6 @@ import Autoplay from "embla-carousel-autoplay";
 import { Card, CardContent } from "@/components/ui/card";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChartSimple, faMicrochip, faChartLine, faSchool } from "@fortawesome/free-solid-svg-icons";
-import heroStudents from "@/assets/hero-students.jpg";
 
 const stats = [
   { icon: faChartSimple, label: "The world of work is changing rapidly", value: "Growth" },
@@ -36,7 +35,7 @@ const Index = () => {
       {/* Hero */}
       <section className="relative h-[85vh] min-h-[500px] flex items-center">
         <div className="absolute inset-0">
-          <img src={heroStudents} alt="Students at Green Oak Campus" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1682617367276-bbacadf73747?auto=format&fit=crop&q=80" alt="Students at Kustawi Hackathon" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/45" />
         </div>
         <div className="relative container mx-auto px-4">
