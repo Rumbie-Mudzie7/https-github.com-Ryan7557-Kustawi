@@ -35,7 +35,7 @@ const Index = () => {
       {/* Hero */}
       <section className="relative h-[85vh] min-h-[500px] flex items-center">
         <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1682617367276-bbacadf73747?auto=format&fit=crop&q=80" alt="Students at Kustawi Hackathon" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1562910859-be83f1df7b56?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGJsYWNrJTIwc3R1ZGVudHMlMjBoYWNrYXRob258ZW58MHx8MHx8fDA%3D" alt="Students at Kustawi Hackathon" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/45" />
         </div>
         <div className="relative container mx-auto px-4">
