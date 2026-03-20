@@ -46,14 +46,13 @@ const About = () => {
                 <div className="space-y-4">
                   <div>
                     <h4 className="font-display font-semibold text-primary text-xl mb-2">Vision Statement</h4>
-                    <p className="text-lg">To become a leading digital skills institution in South Africa, transforming underserved communities into hubs of innovation, employment, and inclusive economic participation through accredited, future-focused technology education.</p>
+                    <p className="text-lg">To become a leading African institute of technology that transforms lives through inclusive, future-focused digital education, empowering youth and communities to drive innovation, economic growth, and global competitiveness.</p>
                   </div>
 
                   <div className="pt-4">
                     <h4 className="font-display font-semibold text-primary text-xl mb-2">Mission Statement</h4>
-                    <p className="mb-4 font-medium italic">Kustawi Institute of Technology exists to empower women and youth from marginalized communities by:</p>
+                    <p className="text-lg">Kastawi Institute of Technology is committed to delivering industry-aligned, and high-quality training from primary to tertiary level, providing the following:</p>
                     <ul className="list-disc list-inside space-y-3 marker:text-accent">
-                      <li>Delivering QCTO-accredited, industry-aligned IT qualifications at NQF Level 5 - 6.</li>
                       <li>Bridging the digital divide through accessible, high-quality training in Software Development, Data Science, and Robotic Process Automation, AI, Cybersecurity as the industry demands.</li>
                       <li>Creating pathways to sustainable employment, entrepreneurship, and work-integrated learning through strategic industry partnerships.</li>
                       <li>Promoting gender equity, digital inclusion, and socio-economic transformation in South Africa.</li>
