@@ -55,7 +55,7 @@ const About = () => {
                     <ul className="list-disc list-inside space-y-3 marker:text-accent">
                       <li>Bridging the digital divide through accessible, high-quality training in Software Development, Data Science, and Robotic Process Automation, AI, Cybersecurity as the industry demands.</li>
                       <li>Creating pathways to sustainable employment, entrepreneurship, and work-integrated learning through strategic industry partnerships.</li>
-                      <li>Promoting gender equity, digital inclusion, and socio-economic transformation in South Africa.</li>
+                      <li>Promoting gender equity, digital inclusion, and socio-economic transformation in Zimbabwe.</li>
                       <li>Providing holistic learner support that enables academic success, personal growth, and long-term career advancement.</li>
                     </ul>
                   </div>
