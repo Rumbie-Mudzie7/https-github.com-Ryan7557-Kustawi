@@ -17,7 +17,7 @@ const ScrollToTop = () => {
                 if (element) {
                     element.scrollIntoView({ behavior: "smooth" });
                 }
-            }, 100);
+            }, 500);
         }
     }, [pathname, hash]);
 

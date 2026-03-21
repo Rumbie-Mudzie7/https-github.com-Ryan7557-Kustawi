@@ -15,10 +15,10 @@ const stats = [
 ];
 
 const programs = [
-  { title: "Software Development", desc: "Build full-stack applications with modern frameworks.", path: "/programs#software" },
-  { title: "Data Science", desc: "Harness the power of data analytics and ML.", path: "/programs#datascience" },
-  { title: "Cloud & AI", desc: "Master cloud platforms and artificial intelligence.", path: "/programs#cloud" },
-  { title: "Networking & Security", desc: "Secure the digital infrastructure of tomorrow.", path: "/programs#networking" },
+  { title: "Youth Development", desc: "Modern frameworks with a scalable training programme providing affordable software development and digital skills training to youth.", path: "/programs#software" },
+  { title: "Student Development Programme (Core Focus)", desc: "Curriculum-integrated ICT and AI learning (Progressive learning from primary to secondary)", path: "/programs#datascience" },
+  { title: "Train-The-Trainer Programme", desc: "Build a national pool of certified ICT and AI educators.", path: "/programs#cloud" },
+  { title: "Digital Workforce Empowerment Programme", desc: "Digital upskilling and using new technologies to improve efficiency and output.", path: "/programs#networking" },
 ];
 
 const events = [
@@ -78,18 +78,18 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-center mb-4">Our Programs</h2>
           <p className="text-muted-foreground text-center mb-12 max-w-xl mx-auto">
-            Industry-ready curricula designed with leading tech companies.
+            Integrated ICT & Artificial Intelligence Capacity-Building Programmes
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {programs.map((p) => (
               <Link
                 key={p.title}
                 to={p.path}
-                className="group bg-card border border-border rounded-lg p-6 hover:border-primary/40 hover:shadow-lg transition-all"
+                className="group bg-card border border-border rounded-lg p-6 hover:border-secondary hover:shadow-lg hover:bg-secondary/10 transition-all"
               >
-                <h3 className="font-display font-semibold text-lg mb-2 group-hover:text-primary transition-colors">{p.title}</h3>
+                <h3 className="font-display font-semibold text-lg mb-2 group-hover:text-secondary transition-colors">{p.title}</h3>
                 <p className="text-sm text-muted-foreground mb-4">{p.desc}</p>
-                <span className="text-primary text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                <span className="text-secondary text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
                   Learn more <ArrowRight className="w-4 h-4" />
                 </span>
               </Link>
