@@ -4,8 +4,10 @@ import { Code, BarChart3, Cloud, Shield } from "lucide-react";
 
 interface ProgramSection {
   title: string;
-  items: string[];
-  outcomes?: string;
+  items?: string[];
+  outcomes?: string | string[];
+  duration?: string;
+  focus?: string;
 }
 
 interface Program {
@@ -15,9 +17,10 @@ interface Program {
   desc: string;
   modules?: string[];
   sections?: ProgramSection[];
-  duration: string | string[];
+  duration?: string | string[];
   durationTitle?: string;
   career?: string;
+  overallImpact?: string[];
 }
 
 const programs: Program[] = [
@@ -44,14 +47,38 @@ const programs: Program[] = [
       {
         title: "Secondary Level",
         items: ["Productivity tools (Word, Excel, PowerPoint)", "Coding and computational thinking", "Data handling and research skills", "Cybersecurity and digital citizenship", "Introduction to Artificial Intelligence"],
-        outcomes: "Advanced digital skills, coding proficiency, data literacy, cybersecurity awareness, AI fundamentals"
+        outcomes: `Secondary Schools (Skill Development Stage)
+
+Form 1–2 Outcomes
+•    Foundational Digital Literacy: Students gain confidence in basic programming (Python, Java), robotics, and introductory AI concepts.
+•    Applied Problem-Solving: Students complete small projects addressing local challenges (e.g., agriculture monitoring apps, e-learning tools).
+•    Cyber Awareness: Students demonstrate safe online practices and basic cybersecurity knowledge.
+
+Result: Early exposure creates curiosity and builds a strong foundation for advanced ICT learning.
+
+Form 3–4 Outcomes
+•    Intermediate Coding Skills: Students can design functional applications and simple AI models.
+•    Collaborative Projects: Teams develop solutions for community needs, fostering teamwork and innovation.
+•    Digital Citizenship: Students understand ethical use of technology, data privacy, and responsible digital behavior.
+
+Result: Learners transition from basic literacy to practical application, preparing them for advanced coursework.
+
+Form 5–6 Outcomes
+•    Advanced Technical Proficiency: Students master programming frameworks, robotics systems, and AI applications.
+•    Pre-Professional Readiness: Students complete capstone projects simulating industry challenges.
+•    Career Pathway Awareness: Exposure to ICT career options, entrepreneurship, and innovation hubs.
+
+Result: Graduates leave secondary school with employable digital skills and readiness for higher education or entry-level tech jobs.`
       }
     ],
-    duration: [
-      "Curriculum-Integrated Model (Delivered during ICT periods)",
-      "Extra-Curricular Model (After-school sessions, recommended pilot approach)",
-      "Holiday Programme Model (Intensive training sessions)"
-    ],
+    duration: `Three delivery approaches:
+1. Curriculum-Integrated Model
+•    Delivered during ICT periods
+2. Extra-Curricular Model
+•    After-school sessions
+•    Recommended pilot approach
+3. Holiday Programme Model
+•    Intensive training sessions`,
     durationTitle: "Durations (Primary and Secondary):"
   },
   {
@@ -77,9 +104,77 @@ const programs: Program[] = [
     icon: Shield,
     title: "Digital Workforce Empowerment Programme",
     desc: "Digital upskilling and using new technologies to improve efficiency and output.",
-    modules: ["Introduction to productivity tools", "AI and Automation", "Data and analytical skills", "Digital collaboration tools", "Online security and privacy"],
-    duration: "Short courses: 3 – 6 Months",
-    career: "Improved workplace efficiency, digital leadership, advanced professional output",
+    sections: [
+      {
+        title: "1. Digital Literacy & Productivity Tools",
+        duration: "4–6 weeks (short course)",
+        focus: "Microsoft Office 365, Google Workspace, collaboration platforms (Teams, Slack, Trello).",
+        outcomes: [
+          "Employees master digital collaboration tools.",
+          "Improved efficiency in communication, project management, and reporting."
+        ]
+      },
+      {
+        title: "2. Programming & Automation (Upskilling Track)",
+        duration: "8–12 weeks (part-time)",
+        focus: "Python, JavaScript, and RPA (UiPath, Power Automate).",
+        outcomes: [
+          "Staff can automate repetitive tasks, reducing manual workload.",
+          "Increased productivity through custom scripts and workflow automation."
+        ]
+      },
+      {
+        title: "3. AI Fundamentals & Applied AI",
+        duration: "12–16 weeks (modular training)",
+        focus: "Machine learning basics, AI tools (ChatGPT, Copilot, TensorFlow), data-driven decision-making.",
+        outcomes: [
+          "Workforce gains AI literacy and confidence in applying AI tools.",
+          "Improved efficiency in data analysis, customer service, and predictive modelling."
+        ]
+      },
+      {
+        title: "4. Data Science & Analytics",
+        duration: "16–20 weeks (certificate programme)",
+        focus: "Data visualization (Power BI, Tableau), SQL, predictive analytics.",
+        outcomes: [
+          "Employees can interpret and present data for strategic decisions.",
+          "Enhanced productivity through evidence-based planning and reporting."
+        ]
+      },
+      {
+        title: "5. Cybersecurity & Digital Safety",
+        duration: "6–8 weeks (short course)",
+        focus: "Cyber hygiene, threat detection, compliance, secure digital practices.",
+        outcomes: [
+          "Workforce reduces risks of cyberattacks and data breaches.",
+          "Improved trust and resilience in digital operations."
+        ]
+      },
+      {
+        title: "6. Cloud Computing & Digital Infrastructure",
+        duration: "12–16 weeks (certificate programme)",
+        focus: "AWS, Azure, Google Cloud, cloud migration strategies.",
+        outcomes: [
+          "Staff can deploy and manage cloud-based solutions.",
+          "Increased scalability, efficiency, and cost-effectiveness in operations."
+        ]
+      },
+      {
+        title: "7. Innovation & Digital Entrepreneurship",
+        duration: "8–12 weeks (incubator-style training)",
+        focus: "Startup incubation, digital product development, design thinking.",
+        outcomes: [
+          "Employees develop entrepreneurial mindsets.",
+          "New digital solutions and products emerge, boosting organizational innovation."
+        ]
+      }
+    ],
+    overallImpact: [
+      "Builds a future-ready workforce aligned with Vision 2030.",
+      "Enhances productivity and efficiency across industries.",
+      "Reduces reliance on external expertise by creating local digital talent pools.",
+      "Strengthens Zimbabwe’s position in the global digital economy."
+    ]
   },
 ];
 
@@ -119,22 +214,51 @@ const Programs = () => {
                 
                 {p.sections ? (
                   <div className="space-y-6">
-                    <h4 className="font-semibold text-sm mb-4">Key Programs:</h4>
+                    <h4 className="font-semibold text-sm mb-4 flex items-center gap-2">
+                      📌 Key Programs:
+                    </h4>
                     {p.sections.map((section, idx) => (
                       <div key={idx} className="space-y-3">
                         <h5 className="font-bold text-base text-primary">{section.title}</h5>
-                        <ul className="grid md:grid-cols-2 gap-2">
-                          {section.items.map((item) => (
-                            <li key={item} className="text-sm text-muted-foreground flex items-start gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
+                        
+                        {section.duration && (
+                          <div className="text-sm font-semibold text-primary">
+                            Duration: <span className="text-muted-foreground font-normal italic">{section.duration}</span>
+                          </div>
+                        )}
+                        
+                        {section.focus && (
+                          <div className="text-sm font-semibold text-primary">
+                            Focus: <span className="text-muted-foreground font-normal">{section.focus}</span>
+                          </div>
+                        )}
+
+                        {section.items && section.items.length > 0 && (
+                          <ul className="grid md:grid-cols-2 gap-2">
+                            {section.items.map((item) => (
+                              <li key={item} className="text-sm text-muted-foreground flex items-start gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
                         {section.outcomes && (
                           <div className="pt-1">
                             <span className="font-semibold text-sm block mb-1">Outcomes:</span>
-                            <p className="text-sm text-muted-foreground italic">{section.outcomes}</p>
+                            {Array.isArray(section.outcomes) ? (
+                              <ul className="space-y-1">
+                                {section.outcomes.map((outcome, i) => (
+                                  <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
+                                    {outcome}
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <p className="text-sm text-muted-foreground italic whitespace-pre-line">{section.outcomes}</p>
+                            )}
                           </div>
                         )}
                       </div>
@@ -142,7 +266,9 @@ const Programs = () => {
                   </div>
                 ) : (
                   <div>
-                    <h4 className="font-semibold text-sm mb-2">Key Programs:</h4>
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
+                      📌 Key Programs:
+                    </h4>
                     <ul className="grid md:grid-cols-2 gap-1">
                       {p.modules?.map((m) => (
                         <li key={m} className="text-sm text-muted-foreground flex items-start gap-2">
@@ -154,24 +280,42 @@ const Programs = () => {
                   </div>
                 )}
 
-                <div className="space-y-4 text-sm pt-4 border-t border-border/50">
-                  <div>
-                    <span className="font-semibold block mb-1">{p.durationTitle || "Duration:"}</span>
-                    {Array.isArray(p.duration) ? (
-                      <ul className="text-muted-foreground space-y-1">
-                        {p.duration.map((d, i) => (
-                          <li key={i}>{d}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <span className="text-muted-foreground ml-1">{p.duration}</span>
-                    )}
+                {p.overallImpact && (
+                  <div className="pt-6 border-t border-border/50">
+                    <h4 className="font-bold text-base text-primary mb-3 flex items-center gap-2">
+                      🌎 Overall Impact
+                    </h4>
+                    <ul className="space-y-2">
+                      {p.overallImpact.map((impact, i) => (
+                        <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
+                          {impact}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div>
-                    <span className="font-semibold block mb-1">Outcomes:</span>
-                    <span className="text-muted-foreground">{p.career || p.sections?.[0]?.outcomes}</span>
+                )}
+
+                {p.duration && (
+                  <div className="space-y-4 text-sm pt-4 border-t border-border/50">
+                    <div>
+                      <span className="font-semibold block mb-1">{p.durationTitle || "Duration:"}</span>
+                      {Array.isArray(p.duration) ? (
+                        <ul className="text-muted-foreground space-y-1">
+                          {p.duration.map((d, i) => (
+                            <li key={i}>{d}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <span className="text-muted-foreground whitespace-pre-line block mt-1">{p.duration}</span>
+                      )}
+                    </div>
+                    <div>
+                      <span className="font-semibold block mb-1">Outcomes:</span>
+                      <span className="text-muted-foreground">{p.career || p.sections?.[0]?.outcomes}</span>
+                    </div>
                   </div>
-                </div>
+                )}
               </AccordionContent>
             </AccordionItem>
           ))}

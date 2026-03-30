@@ -86,7 +86,12 @@ const Contact = () => {
         <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Inquiry Form */}
           <div>
-            <h2 className="font-display text-2xl font-bold mb-6" id="inquiry">Send an Inquiry</h2>
+            <div className="mb-6">
+              <h2 className="font-display text-2xl font-bold mb-2" id="inquiry">Send an Inquiry</h2>
+              <p className="text-muted-foreground text-sm">
+                Fill out the form below or call us at <a href="tel:+263777996402" className="text-accent hover:underline font-semibold">+263 777 996 402</a> or <a href="tel:+27837082515" className="text-accent hover:underline font-semibold">+27 83 708 2515</a>
+              </p>
+            </div>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 bg-card border border-border rounded-lg p-6">
                 <FieldGroup>
@@ -166,18 +171,21 @@ const Contact = () => {
                 <div className="h-64 bg-muted flex items-center justify-center">
                   <div className="text-center">
                     <MapPin className="w-10 h-10 text-accent mx-auto mb-2" />
-                    <p className="text-sm text-muted-foreground">Chitungwiza Harare</p>
-                    <p className="text-xs text-muted-foreground">Zimbabwe</p>
+                    <p className="text-sm text-muted-foreground">Chitungwiza</p>
+                    <p className="text-xs text-muted-foreground"></p>
                   </div>
                 </div>
                 <div className="p-4 space-y-3 text-sm">
                   <div className="flex items-center gap-3">
                     <MapPin className="w-4 h-4 text-accent shrink-0" />
-                    <span>Chitungwiza Harare Zimbabwe</span>
+                    <span>Chitungwiza</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone className="w-4 h-4 text-accent shrink-0" />
-                    <span>0777996402</span>
+                    <div className="flex flex-col">
+                      <a href="tel:+263777996402" className="hover:text-accent transition-colors">+263 777 996 402</a>
+                      <a href="tel:+27837082515" className="hover:text-accent transition-colors">+27 83 708 2515</a>
+                    </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-accent shrink-0" />

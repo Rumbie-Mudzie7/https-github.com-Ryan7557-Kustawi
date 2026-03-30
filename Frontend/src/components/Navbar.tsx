@@ -27,12 +27,10 @@ const navItems = [
     label: "Programs",
     path: "/programs",
     children: [
-      { label: "Software Development", path: "/programs#software" },
-      { label: "Data Science", path: "/programs#datascience" },
-      { label: "RPA & Automation", path: "/programs#rpa" },
-      { label: "Cloud & AI", path: "/programs#cloud" },
-      { label: "Networking & Security", path: "/programs#networking" },
-      { label: "Certification Pathways", path: "/programs#certifications" },
+      { label: "Youth Development", path: "/programs#software" },
+      { label: "Student Development Programme (Core Focus)", path: "/programs#datascience" },
+      { label: "Train-The-Trainer Programme", path: "/programs#cloud" },
+      { label: "Digital Workforce Empowerment Programme", path: "/programs#networking" },
     ],
   },
   {
@@ -146,7 +144,7 @@ const Navbar = () => {
 
       {/* Mobile Nav */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-border max-h-[80vh] overflow-y-auto">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-white border-t border-border max-h-[calc(100vh-80px)] overflow-y-auto shadow-lg">
           {navItems.map((item) => (
             <div key={item.label}>
               <div className="flex items-center justify-between">

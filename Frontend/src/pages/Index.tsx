@@ -41,10 +41,10 @@ const Index = () => {
         <div className="relative container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-6 leading-tight">
-              Bridging the Digital Skills Gap. Empowering Previously Disadvantaged Talent.
+              Digital Skills for a Digital Economy
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 font-body max-w-2xl mx-auto">
-              Kustawi Institute of Technology is an Accredited digital skills institution equipping women and youth with industry-relevant IT qualifications that lead to employment, entrepreneurship, and participation in the digital economy.
+              We are building a new generation of African innovators - equipping youth with in-demand digital skills to thrive in a technology-driven world.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Button asChild size="lg" className="bg-primary hover:bg-secondary hover:text-primary-foreground text-primary-foreground font-semibold text-base px-8 transition-colors">

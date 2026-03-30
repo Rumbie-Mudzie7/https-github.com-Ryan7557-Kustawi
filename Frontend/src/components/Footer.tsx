@@ -5,7 +5,7 @@ import { faFacebook, faInstagram, faLinkedin, faXTwitter, faTiktok } from "@fort
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground border-t border-border py-6">
+    <footer className="bg-[hsl(32_100%_25%)] text-primary-foreground border-t border-border py-6">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div className="flex flex-col gap-4">
@@ -60,11 +60,14 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-secondary" />
-                <span className="text-sm text-primary-foreground/70">Chitungwiza Harare Zimbabwe</span>
+                <span className="text-sm text-primary-foreground/70">Chitungwiza</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-secondary" />
-                <span className="text-sm text-primary-foreground/70">0777996402</span>
+                <div className="flex flex-col text-sm text-primary-foreground/70">
+                  <span>+263 777 996 402</span>
+                  <span>+27 83 708 2515</span>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-secondary" />

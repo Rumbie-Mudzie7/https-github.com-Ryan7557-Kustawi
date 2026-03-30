@@ -2,12 +2,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Users, Handshake, Target } from "lucide-react";
 
 const faculty = [
-  { name: "Dr. Sarah Chen", role: "Dean of Computer Science", expertise: "Artificial Intelligence & Machine Learning" },
-  { name: "Prof. James Okafor", role: "Head of Networking", expertise: "Cybersecurity & Network Architecture" },
-  { name: "Dr. Maria Santos", role: "Data Science Lead", expertise: "Big Data Analytics & Statistical Modeling" },
-  { name: "Prof. David Kim", role: "Software Engineering", expertise: "Full-Stack Development & DevOps" },
-  { name: "Dr. Aisha Patel", role: "Cloud Computing", expertise: "AWS, Azure & Cloud Architecture" },
-  { name: "Prof. Michael Brown", role: "RPA & Automation", expertise: "Process Automation & AI Integration" },
+  { name: "Shelter Matsa", role: "Faculty", expertise: "" },
+  { name: "Rumbidzayi Mudziviri", role: "Faculty", expertise: "" },
+  { name: "Tendai Nyandoro", role: "Faculty", expertise: "" },
+  { name: "Ryan Muendesi", role: "Faculty", expertise: "" },
+  { name: "Tanaka Matsa", role: "Faculty", expertise: "" },
+  { name: "Precious Omogiate", role: "Faculty", expertise: "" },
 ];
 
 const partners = [
@@ -27,7 +27,7 @@ const About = () => {
         <div className="container mx-auto px-4 text-center">
           <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-4">About Us</h1>
           <p className="text-primary-foreground/70 max-w-2xl mx-auto">
-            ICT College is a leading institution dedicated to producing world-class technology professionals.
+            We are building a new generation of African innovators - equipping youth with in-demand digital skills to thrive in a technology-driven world.
           </p>
         </div>
       </section>
@@ -89,7 +89,7 @@ const About = () => {
                     </div>
                     <h4 className="font-display font-semibold">{f.name}</h4>
                     <p className="text-sm text-accent font-medium">{f.role}</p>
-                    <p className="text-sm text-muted-foreground mt-1">{f.expertise}</p>
+                    {f.expertise && <p className="text-sm text-muted-foreground mt-1">{f.expertise}</p>}
                   </div>
                 ))}
               </div>
