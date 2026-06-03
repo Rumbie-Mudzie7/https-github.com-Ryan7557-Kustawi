@@ -13,7 +13,7 @@ const Footer = () => {
               <img
                 src="/logo.png"
                 alt="Kustawi Institute of Technology"
-                className="h-32 w-auto object-contain"
+                className="h-48 w-auto object-contain"
               />
             </Link>
             <p className="text-sm text-primary-foreground/70">

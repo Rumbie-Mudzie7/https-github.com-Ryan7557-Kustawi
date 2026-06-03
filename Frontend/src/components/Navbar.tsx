@@ -77,7 +77,7 @@ const Navbar = () => {
           <img
             src="/logo.png"
             alt="Kustawi Institute of Technology"
-            className="h-16 w-auto object-contain"
+            className="h-24 w-auto object-contain"
           />
           <span className="font-display font-bold text-xl tracking-tight text-primary leading-tight">Kustawi Institute of Technology</span>
         </Link>
