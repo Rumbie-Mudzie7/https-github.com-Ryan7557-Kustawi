@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useState, forwardRef } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import {
   NavigationMenu,
@@ -11,6 +11,14 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { useAppStore } from "@/store";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/animate-ui/components/radix/dropdown-menu";
+
+
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -69,6 +77,7 @@ const Navbar = () => {
   const { isMobileMenuOpen, setIsMobileMenuOpen } = useAppStore();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
     <nav className="bg-white sticky top-0 z-50 shadow-sm border-b border-border">
@@ -89,32 +98,35 @@ const Navbar = () => {
               {navItems.map((item) => (
                 <NavigationMenuItem key={item.label} className="relative">
                   {item.children ? (
-                    <>
-                      <NavigationMenuTrigger
-                        className={`bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 data-[state=open]:text-secondary data-[state=open]:bg-secondary/10 transition-colors ${location.pathname === item.path
-                          ? "bg-secondary/10 text-secondary font-bold"
-                          : ""
-                          }`}
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <button
+                          className={`group flex items-center gap-1 bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 data-[state=open]:text-secondary data-[state=open]:bg-secondary/10 transition-colors px-4 py-2 rounded-md text-sm ${location.pathname === item.path
+                            ? "bg-secondary/10 text-secondary font-bold"
+                            : ""
+                            }`}
+                        >
+                          {item.label}
+                          <ChevronDown className="w-4 h-4 ml-1 opacity-70 transition-transform duration-300 group-hover:translate-y-0.5 group-data-[state=open]:rotate-180 group-data-[state=open]:translate-y-0" />
+                        </button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent
+                        align="start"
+                        sideOffset={8}
+                        highlightClassName="bg-secondary/10"
+                        className="w-56 p-1.5 bg-popover/95 backdrop-blur-md rounded-xl shadow-xl border border-border z-50"
                       >
-                        {item.label}
-                      </NavigationMenuTrigger>
-                      <NavigationMenuContent className="absolute top-full left-0 mt-2 z-50">
-                        <ul className="w-56 p-2 bg-popover rounded-lg shadow-xl border border-border">
-                          {item.children.map((child) => (
-                            <li key={child.label}>
-                              <NavigationMenuLink asChild>
-                                <Link
-                                  to={child.path}
-                                  className="block px-4 py-2 text-sm text-primary hover:bg-secondary/10 hover:text-secondary transition-colors rounded-md"
-                                >
-                                  {child.label}
-                                </Link>
-                              </NavigationMenuLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </NavigationMenuContent>
-                    </>
+                        {item.children.map((child) => (
+                          <DropdownMenuItem
+                            key={child.label}
+                            onSelect={() => navigate(child.path)}
+                            className="block px-3 py-2 text-sm text-primary focus:bg-transparent focus:text-secondary hover:text-secondary transition-colors rounded-lg cursor-pointer"
+                          >
+                            {child.label}
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   ) : (
                     <Link to={item.path}>
                       <NavigationMenuLink

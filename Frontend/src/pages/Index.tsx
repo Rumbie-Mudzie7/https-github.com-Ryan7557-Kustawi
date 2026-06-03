@@ -29,7 +29,7 @@ const stats = [
   },
   { 
     icon: faSchool, 
-    label: "Supporting Smart Zimbabwe 2030 through digital transformation and innovation.", 
+    label: "Supporting Smart Zimbabwe through digital transformation and innovation.", 
     value: "National Development Alignment", 
     color: "text-secondary bg-secondary/10 border-secondary/20" 
   },

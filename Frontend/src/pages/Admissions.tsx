@@ -5,12 +5,19 @@ import * as z from "zod";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/animate-ui/components/buttons/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
-import { FileText, ClipboardList, HelpCircle, User, Building2, ArrowRight, CheckCircle2, Send } from "lucide-react";
+import { FileText, ClipboardList, HelpCircle, User, Building2, ArrowRight, CheckCircle2, Send, ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "@/components/animate-ui/components/radix/dropdown-menu";
+import { cn } from "@/lib/utils";
 
 /* ─── Data ──────────────────────────────────────────────── */
 const faqs = [
@@ -103,6 +110,61 @@ const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }
     {subtitle && <p className="text-xs text-muted-foreground text-center mt-1.5">{subtitle}</p>}
   </div>
 );
+
+/* ─── Animated Select Component ─────────────────────────── */
+interface Option {
+  value: string;
+  label: string;
+}
+
+const AnimatedSelect = ({
+  value,
+  onValueChange,
+  placeholder = "Select an option",
+  options,
+  id,
+}: {
+  value: string;
+  onValueChange: (value: string) => void;
+  placeholder?: string;
+  options: Option[];
+  id?: string;
+}) => {
+  const selectedOption = options.find((opt) => opt.value === value);
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          id={id}
+          type="button"
+          className={cn(
+            "flex w-full items-center justify-between rounded-lg border border-border/70 bg-background/60 px-3 py-2 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/60 disabled:cursor-not-allowed disabled:opacity-50 text-left font-normal h-11 text-foreground",
+            "aria-invalid:border-destructive aria-invalid:ring-destructive"
+          )}
+        >
+          <span className={cn("truncate", !selectedOption && "text-muted-foreground")}>
+            {selectedOption ? selectedOption.label : placeholder}
+          </span>
+          <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[200px] bg-popover/95 backdrop-blur-md border border-border rounded-xl shadow-xl p-1 z-50">
+        <DropdownMenuRadioGroup value={value} onValueChange={onValueChange}>
+          {options.map((opt) => (
+            <DropdownMenuRadioItem
+              key={opt.value}
+              value={opt.value}
+              className="cursor-pointer text-sm py-2 px-3 rounded-lg flex items-center transition-colors focus:bg-accent/50 focus:text-accent-foreground data-[state=checked]:text-primary font-medium"
+            >
+              {opt.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
 
 /* ─── Slide animation variants ───────────────────────────── */
 const slideVariants = {
@@ -298,22 +360,23 @@ const Admissions = () => {
                               <FormField
                                 control={form.control}
                                 name="program"
-                                render={({ field, fieldState }) => (
+                                render={({ field }) => (
                                   <FormItem>
                                     <StyledField label="Programme Name" id="program">
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                          <SelectTrigger id="program" className={inputClass}>
-                                            <SelectValue placeholder="Select a programme" />
-                                          </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="youth">Youth Development</SelectItem>
-                                          <SelectItem value="student">Student Development Programme (Core Focus)</SelectItem>
-                                          <SelectItem value="trainer">Train-The-Trainer Programme</SelectItem>
-                                          <SelectItem value="workforce">Digital Workforce Empowerment Programme</SelectItem>
-                                        </SelectContent>
-                                      </Select>
+                                      <FormControl>
+                                        <AnimatedSelect
+                                          id="program"
+                                          value={field.value}
+                                          onValueChange={field.onChange}
+                                          placeholder="Select a programme"
+                                          options={[
+                                            { value: "youth", label: "Youth Development" },
+                                            { value: "student", label: "Student Development Programme (Core Focus)" },
+                                            { value: "trainer", label: "Train-The-Trainer Programme" },
+                                            { value: "workforce", label: "Digital Workforce Empowerment Programme" },
+                                          ]}
+                                        />
+                                      </FormControl>
                                       <FormMessage />
                                     </StyledField>
                                   </FormItem>
@@ -322,22 +385,23 @@ const Admissions = () => {
                               <FormField
                                 control={form.control}
                                 name="modeOfStudy"
-                                render={({ field, fieldState }) => (
+                                render={({ field }) => (
                                   <FormItem>
                                     <StyledField label="Mode of Study" id="modeOfStudy">
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                          <SelectTrigger id="modeOfStudy" className={inputClass}>
-                                            <SelectValue placeholder="Select mode of study" />
-                                          </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="full-time">Full-time</SelectItem>
-                                          <SelectItem value="part-time">Part-time</SelectItem>
-                                          <SelectItem value="online">Online</SelectItem>
-                                          <SelectItem value="blended">Blended</SelectItem>
-                                        </SelectContent>
-                                      </Select>
+                                      <FormControl>
+                                        <AnimatedSelect
+                                          id="modeOfStudy"
+                                          value={field.value}
+                                          onValueChange={field.onChange}
+                                          placeholder="Select mode of study"
+                                          options={[
+                                            { value: "full-time", label: "Full-time" },
+                                            { value: "part-time", label: "Part-time" },
+                                            { value: "online", label: "Online" },
+                                            { value: "blended", label: "Blended" },
+                                          ]}
+                                        />
+                                      </FormControl>
                                       <FormMessage />
                                     </StyledField>
                                   </FormItem>
@@ -390,15 +454,20 @@ const Admissions = () => {
                                 <FormField control={form.control} name="gender" render={({ field }) => (
                                   <FormItem>
                                     <StyledField label="Gender" id="gender">
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl><SelectTrigger id="gender" className={inputClass}><SelectValue placeholder="Select gender" /></SelectTrigger></FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="male">Male</SelectItem>
-                                          <SelectItem value="female">Female</SelectItem>
-                                          <SelectItem value="other">Other</SelectItem>
-                                          <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
-                                        </SelectContent>
-                                      </Select>
+                                      <FormControl>
+                                        <AnimatedSelect
+                                          id="gender"
+                                          value={field.value}
+                                          onValueChange={field.onChange}
+                                          placeholder="Select gender"
+                                          options={[
+                                            { value: "male", label: "Male" },
+                                            { value: "female", label: "Female" },
+                                            { value: "other", label: "Other" },
+                                            { value: "prefer-not-to-say", label: "Prefer not to say" },
+                                          ]}
+                                        />
+                                      </FormControl>
                                       <FormMessage />
                                     </StyledField>
                                   </FormItem>
@@ -416,17 +485,22 @@ const Admissions = () => {
                                 <FormField control={form.control} name="race" render={({ field }) => (
                                   <FormItem>
                                     <StyledField label="Population Group / Race" id="race">
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl><SelectTrigger id="race" className={inputClass}><SelectValue placeholder="Select race/group" /></SelectTrigger></FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="african">African</SelectItem>
-                                          <SelectItem value="coloured">Coloured</SelectItem>
-                                          <SelectItem value="indian">Indian</SelectItem>
-                                          <SelectItem value="white">White</SelectItem>
-                                          <SelectItem value="other">Other</SelectItem>
-                                          <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
-                                        </SelectContent>
-                                      </Select>
+                                      <FormControl>
+                                        <AnimatedSelect
+                                          id="race"
+                                          value={field.value}
+                                          onValueChange={field.onChange}
+                                          placeholder="Select race/group"
+                                          options={[
+                                            { value: "african", label: "African" },
+                                            { value: "coloured", label: "Coloured" },
+                                            { value: "indian", label: "Indian" },
+                                            { value: "white", label: "White" },
+                                            { value: "other", label: "Other" },
+                                            { value: "prefer-not-to-say", label: "Prefer not to say" },
+                                          ]}
+                                        />
+                                      </FormControl>
                                       <FormMessage />
                                     </StyledField>
                                   </FormItem>
@@ -464,13 +538,18 @@ const Admissions = () => {
                                 <FormField control={form.control} name="hasDisability" render={({ field }) => (
                                   <FormItem>
                                     <StyledField label="Do you have a disability?" id="hasDisability">
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl><SelectTrigger id="hasDisability" className={inputClass}><SelectValue placeholder="Select option" /></SelectTrigger></FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="yes">Yes</SelectItem>
-                                          <SelectItem value="no">No</SelectItem>
-                                        </SelectContent>
-                                      </Select>
+                                      <FormControl>
+                                        <AnimatedSelect
+                                          id="hasDisability"
+                                          value={field.value}
+                                          onValueChange={field.onChange}
+                                          placeholder="Select option"
+                                          options={[
+                                            { value: "yes", label: "Yes" },
+                                            { value: "no", label: "No" },
+                                          ]}
+                                        />
+                                      </FormControl>
                                       <FormMessage />
                                     </StyledField>
                                   </FormItem>
@@ -508,14 +587,19 @@ const Admissions = () => {
                                 <FormField control={form.control} name="qualification" render={({ field }) => (
                                   <FormItem>
                                     <StyledField label="Qualification" id="qualification">
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl><SelectTrigger id="qualification" className={inputClass}><SelectValue placeholder="Select qualification" /></SelectTrigger></FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="olevel">O'Level</SelectItem>
-                                          <SelectItem value="alevel">A'Level</SelectItem>
-                                          <SelectItem value="other">Other Qualifications</SelectItem>
-                                        </SelectContent>
-                                      </Select>
+                                      <FormControl>
+                                        <AnimatedSelect
+                                          id="qualification"
+                                          value={field.value}
+                                          onValueChange={field.onChange}
+                                          placeholder="Select qualification"
+                                          options={[
+                                            { value: "olevel", label: "O'Level" },
+                                            { value: "alevel", label: "A'Level" },
+                                            { value: "other", label: "Other Qualifications" },
+                                          ]}
+                                        />
+                                      </FormControl>
                                       <FormMessage />
                                     </StyledField>
                                   </FormItem>
@@ -636,17 +720,22 @@ const Admissions = () => {
                                 <FormField control={orgForm.control} name="institutionType" render={({ field }) => (
                                   <FormItem>
                                     <StyledField label="Institution Type" id="institutionType">
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl><SelectTrigger id="institutionType" className={inputClass}><SelectValue placeholder="Select type" /></SelectTrigger></FormControl>
-                                        <SelectContent>
-                                          <SelectItem value="primary">Primary School</SelectItem>
-                                          <SelectItem value="highschool">High School</SelectItem>
-                                          <SelectItem value="private">Private Company</SelectItem>
-                                          <SelectItem value="government">Government Department</SelectItem>
-                                          <SelectItem value="ngo">NGO / Non-Profit</SelectItem>
-                                          <SelectItem value="other">Other</SelectItem>
-                                        </SelectContent>
-                                      </Select>
+                                      <FormControl>
+                                        <AnimatedSelect
+                                          id="institutionType"
+                                          value={field.value}
+                                          onValueChange={field.onChange}
+                                          placeholder="Select type"
+                                          options={[
+                                            { value: "primary", label: "Primary School" },
+                                            { value: "highschool", label: "High School" },
+                                            { value: "private", label: "Private Company" },
+                                            { value: "government", label: "Government Department" },
+                                            { value: "ngo", label: "NGO / Non-Profit" },
+                                            { value: "other", label: "Other" },
+                                          ]}
+                                        />
+                                      </FormControl>
                                       <FormMessage />
                                     </StyledField>
                                   </FormItem>
@@ -766,15 +855,20 @@ const Admissions = () => {
                               <FormField control={orgForm.control} name="program" render={({ field }) => (
                                 <FormItem>
                                   <StyledField label="Programme" id="orgProgram">
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                      <FormControl><SelectTrigger id="orgProgram" className={inputClass}><SelectValue placeholder="Select a programme" /></SelectTrigger></FormControl>
-                                      <SelectContent>
-                                        <SelectItem value="youth">Youth Development</SelectItem>
-                                        <SelectItem value="student">Student Development Programme (Core Focus)</SelectItem>
-                                        <SelectItem value="trainer">Train-The-Trainer Programme</SelectItem>
-                                        <SelectItem value="workforce">Digital Workforce Empowerment Programme</SelectItem>
-                                      </SelectContent>
-                                    </Select>
+                                    <FormControl>
+                                      <AnimatedSelect
+                                        id="orgProgram"
+                                        value={field.value}
+                                        onValueChange={field.onChange}
+                                        placeholder="Select a programme"
+                                        options={[
+                                          { value: "youth", label: "Youth Development" },
+                                          { value: "student", label: "Student Development Programme (Core Focus)" },
+                                          { value: "trainer", label: "Train-The-Trainer Programme" },
+                                          { value: "workforce", label: "Digital Workforce Empowerment Programme" },
+                                        ]}
+                                      />
+                                    </FormControl>
                                     <FormMessage />
                                   </StyledField>
                                 </FormItem>
