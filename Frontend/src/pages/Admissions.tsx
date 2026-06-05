@@ -155,7 +155,7 @@ const AnimatedSelect = ({
             <DropdownMenuRadioItem
               key={opt.value}
               value={opt.value}
-              className="cursor-pointer text-sm py-2 px-3 rounded-lg flex items-center transition-colors focus:bg-accent/50 focus:text-accent-foreground data-[state=checked]:text-primary font-medium"
+              className="cursor-pointer text-sm py-2 px-3 rounded-lg flex items-center transition-colors focus:bg-accent/50 focus:text-accent-foreground data-[state=checked]:text-primary font-medium outline-none focus:outline-none focus:ring-0"
             >
               {opt.label}
             </DropdownMenuRadioItem>

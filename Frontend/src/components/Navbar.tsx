@@ -101,7 +101,7 @@ const Navbar = () => {
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <button
-                          className={`group flex items-center gap-1 bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 data-[state=open]:text-secondary data-[state=open]:bg-secondary/10 transition-colors px-4 py-2 rounded-md text-sm ${location.pathname === item.path
+                          className={`group flex items-center gap-1 bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 data-[state=open]:text-secondary data-[state=open]:bg-secondary/10 transition-colors px-4 py-2 rounded-md text-sm outline-none focus:outline-none ${location.pathname === item.path
                             ? "bg-secondary/10 text-secondary font-bold"
                             : ""
                             }`}
@@ -120,7 +120,7 @@ const Navbar = () => {
                           <DropdownMenuItem
                             key={child.label}
                             onSelect={() => navigate(child.path)}
-                            className="block px-3 py-2 text-sm text-primary focus:bg-transparent focus:text-secondary hover:text-secondary transition-colors rounded-lg cursor-pointer"
+                            className="block px-3 py-2 text-sm text-primary focus:bg-transparent focus:text-secondary hover:text-secondary transition-colors rounded-lg cursor-pointer outline-none focus:outline-none focus:ring-0"
                           >
                             {child.label}
                           </DropdownMenuItem>
