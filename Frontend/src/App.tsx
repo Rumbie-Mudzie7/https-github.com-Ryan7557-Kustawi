@@ -4,6 +4,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Suspense, lazy, Component, ReactNode } from "react";
+import AdminLayout from "./components/admin/AdminLayout";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminStudents from "./pages/admin/AdminStudents";
+import AdminStudentProfile from "./pages/admin/AdminStudentProfile";
+import AdminOrganizations from "./pages/admin/AdminOrganizations";
+import AdminOrganizationProfile from "./pages/admin/AdminOrganizationProfile";
 import Layout from "./components/Layout";
 import PageSkeleton from "./components/PageSkeleton";
 import IndexSkeleton from "./components/skeletons/IndexSkeleton";
@@ -17,7 +24,6 @@ import NewsSkeleton from "./components/skeletons/NewsSkeleton";
 import PageTransition from "./components/PageTransition";
 import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
-import AdminLogin from "./pages/admin/AdminLogin";
 
 // ─── 1. ERROR BOUNDARY (Catches silent crashes that cause blank pages) ───
 class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; error: Error | null }> {
@@ -77,7 +83,14 @@ const AnimatedRoutes = () => {
         <Route path="/shop" element={<Suspense fallback={<ShopSkeleton />}><PageTransition><Shop /></PageTransition></Suspense>} />
         <Route path="/resources" element={<Suspense fallback={<ResourcesSkeleton />}><PageTransition><Resources /></PageTransition></Suspense>} />
         <Route path="/contact" element={<Suspense fallback={<ContactSkeleton />}><PageTransition><Contact /></PageTransition></Suspense>} />
-        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminLayout />}>
+        <Route path="login" element={<AdminLogin />} />
+        <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="students" element={<AdminStudents />} />
+        <Route path="students/:id" element={<AdminStudentProfile />} />
+        <Route path="organizations" element={<AdminOrganizations />} />
+        <Route path="organizations/:id" element={<AdminOrganizationProfile />} />
+        </Route>
         <Route path="/news" element={<Suspense fallback={<NewsSkeleton />}><PageTransition><News /></PageTransition></Suspense>} />
         <Route path="*" element={<Suspense fallback={<PageSkeleton />}><PageTransition><NotFound /></PageTransition></Suspense>} />
       </Routes>

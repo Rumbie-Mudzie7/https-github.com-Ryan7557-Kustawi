@@ -64,4 +64,18 @@ export const adminApi = {
     if (!res.ok) throw new Error('Failed to update status');
     return res.json();
   },
+
+    // Add these inside the export const adminApi = { ... } block
+
+  getStudent: async (id: number) => {
+    const res = await fetch(`${API_BASE_URL}/students/${id}`, { headers: getHeaders() });
+    if (!res.ok) throw new Error('Failed to fetch student profile');
+    return res.json();
+  },
+
+  getOrganization: async (id: number) => {
+    const res = await fetch(`${API_BASE_URL}/organizations/${id}`, { headers: getHeaders() });
+    if (!res.ok) throw new Error('Failed to fetch organization profile');
+    return res.json();
+  },
 };
