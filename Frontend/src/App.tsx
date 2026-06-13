@@ -3,7 +3,14 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { Suspense, lazy } from "react";
+import { Suspense, lazy, Component, ReactNode } from "react";
+import AdminLayout from "./components/admin/AdminLayout";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminStudents from "./pages/admin/AdminStudents";
+import AdminStudentProfile from "./pages/admin/AdminStudentProfile";
+import AdminOrganizations from "./pages/admin/AdminOrganizations";
+import AdminOrganizationProfile from "./pages/admin/AdminOrganizationProfile";
 import Layout from "./components/Layout";
 import PageSkeleton from "./components/PageSkeleton";
 import IndexSkeleton from "./components/skeletons/IndexSkeleton";
@@ -18,7 +25,38 @@ import PageTransition from "./components/PageTransition";
 import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
 
-// Lazy loading pages for a smooth experience with skeletons
+// ─── 1. ERROR BOUNDARY (Catches silent crashes that cause blank pages) ───
+class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; error: Error | null }> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    console.error("App Render Error:", error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: "40px", color: "#d32f2f", fontFamily: "monospace", textAlign: "center", background: "#fff5f5", minHeight: "100vh" }}>
+          <h1 style={{ fontSize: "24px", marginBottom: "10px" }}>Something went wrong rendering the app.</h1>
+          <p style={{ marginBottom: "20px" }}>Check the browser console (F12) for full details, or see the error below:</p>
+          <pre style={{ textAlign: "left", background: "#ffebee", padding: "20px", borderRadius: "8px", overflow: "auto", maxWidth: "800px", margin: "0 auto", border: "1px solid #ef9a9a" }}>
+            {this.state.error?.toString()}
+          </pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// ─── 2. LAZY LOADED PAGES ───
 const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
 const Programs = lazy(() => import("./pages/Programs"));
@@ -31,6 +69,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
+// ─── 3. ANIMATED ROUTES ───
 const AnimatedRoutes = () => {
   const location = useLocation();
 
@@ -44,6 +83,14 @@ const AnimatedRoutes = () => {
         <Route path="/shop" element={<Suspense fallback={<ShopSkeleton />}><PageTransition><Shop /></PageTransition></Suspense>} />
         <Route path="/resources" element={<Suspense fallback={<ResourcesSkeleton />}><PageTransition><Resources /></PageTransition></Suspense>} />
         <Route path="/contact" element={<Suspense fallback={<ContactSkeleton />}><PageTransition><Contact /></PageTransition></Suspense>} />
+        <Route path="/admin" element={<AdminLayout />}>
+        <Route path="login" element={<AdminLogin />} />
+        <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="students" element={<AdminStudents />} />
+        <Route path="students/:id" element={<AdminStudentProfile />} />
+        <Route path="organizations" element={<AdminOrganizations />} />
+        <Route path="organizations/:id" element={<AdminOrganizationProfile />} />
+        </Route>
         <Route path="/news" element={<Suspense fallback={<NewsSkeleton />}><PageTransition><News /></PageTransition></Suspense>} />
         <Route path="*" element={<Suspense fallback={<PageSkeleton />}><PageTransition><NotFound /></PageTransition></Suspense>} />
       </Routes>
@@ -51,20 +98,22 @@ const AnimatedRoutes = () => {
   );
 };
 
+// ─── 4. MAIN APP COMPONENT ───
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Layout>
-          {/* Top-level suspense could still be here, but individual routes handle it now */}
-          <AnimatedRoutes />
-        </Layout>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <ScrollToTop />
+          <Layout>
+            <AnimatedRoutes />
+          </Layout>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </ErrorBoundary>
 );
 
 export default App;
