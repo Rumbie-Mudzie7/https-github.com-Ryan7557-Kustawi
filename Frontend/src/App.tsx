@@ -77,7 +77,7 @@ const AnimatedRoutes = () => {
         <Route path="/shop" element={<Suspense fallback={<ShopSkeleton />}><PageTransition><Shop /></PageTransition></Suspense>} />
         <Route path="/resources" element={<Suspense fallback={<ResourcesSkeleton />}><PageTransition><Resources /></PageTransition></Suspense>} />
         <Route path="/contact" element={<Suspense fallback={<ContactSkeleton />}><PageTransition><Contact /></PageTransition></Suspense>} />
-        
+        <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/news" element={<Suspense fallback={<NewsSkeleton />}><PageTransition><News /></PageTransition></Suspense>} />
         <Route path="*" element={<Suspense fallback={<PageSkeleton />}><PageTransition><NotFound /></PageTransition></Suspense>} />
       </Routes>
