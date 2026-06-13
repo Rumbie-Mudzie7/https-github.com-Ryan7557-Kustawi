@@ -17,6 +17,7 @@ import NewsSkeleton from "./components/skeletons/NewsSkeleton";
 import PageTransition from "./components/PageTransition";
 import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
+import AdminLogin from "./pages/admin/AdminLogin";
 
 // ─── 1. ERROR BOUNDARY (Catches silent crashes that cause blank pages) ───
 class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; error: Error | null }> {
@@ -76,6 +77,7 @@ const AnimatedRoutes = () => {
         <Route path="/shop" element={<Suspense fallback={<ShopSkeleton />}><PageTransition><Shop /></PageTransition></Suspense>} />
         <Route path="/resources" element={<Suspense fallback={<ResourcesSkeleton />}><PageTransition><Resources /></PageTransition></Suspense>} />
         <Route path="/contact" element={<Suspense fallback={<ContactSkeleton />}><PageTransition><Contact /></PageTransition></Suspense>} />
+        
         <Route path="/news" element={<Suspense fallback={<NewsSkeleton />}><PageTransition><News /></PageTransition></Suspense>} />
         <Route path="*" element={<Suspense fallback={<PageSkeleton />}><PageTransition><NotFound /></PageTransition></Suspense>} />
       </Routes>
