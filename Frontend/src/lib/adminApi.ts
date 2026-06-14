@@ -1,7 +1,7 @@
 // src/lib/adminApi.ts
 import { useAuthStore } from '@/store/useAuthStore';
 
-const API_BASE_URL = 'http://localhost:5000/api/admin';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/admin';
 
 // Helper to get headers with the token
 const getHeaders = () => {
