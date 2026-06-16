@@ -1,3 +1,4 @@
-cd frontend
-npm run build
-find dist -name "_redirects"
+[build]
+  base = "frontend"
+  publish = "dist"
+  command = "npm run build"
