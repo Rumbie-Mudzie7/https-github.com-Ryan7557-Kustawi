@@ -219,7 +219,8 @@ const Admissions = () => {
   const onSubmit = async (values: AdmissionValues) => {
     setIsSubmitting(true);
     try {
-      const response = await fetch("http://localhost:5000/api/admissions/create", {
+      const apiUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+      const response = await fetch(`${apiUrl}/api/admissions/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -248,7 +249,8 @@ const Admissions = () => {
   const onOrgSubmit = async (values: OrganizationValues) => {
     setIsOrgSubmitting(true);
     try {
-      const response = await fetch("http://localhost:5000/api/admissions/organization", {
+      const apiUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+      const response = await fetch(`${apiUrl}/api/admissions/organization`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
