@@ -25,8 +25,10 @@ import PageTransition from "./components/PageTransition";
 import ScrollToTop from "./components/ScrollToTop";
 import { AnimatePresence } from "framer-motion";
 
-// ─── 1. ERROR BOUNDARY (Catches silent crashes that cause blank pages) ───
-class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; error: Error | null }> {
+class ErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean; error: Error | null }
+> {
   constructor(props: { children: ReactNode }) {
     super(props);
     this.state = { hasError: false, error: null };
@@ -43,20 +45,39 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boole
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: "40px", color: "#d32f2f", fontFamily: "monospace", textAlign: "center", background: "#fff5f5", minHeight: "100vh" }}>
-          <h1 style={{ fontSize: "24px", marginBottom: "10px" }}>Something went wrong rendering the app.</h1>
-          <p style={{ marginBottom: "20px" }}>Check the browser console (F12) for full details, or see the error below:</p>
-          <pre style={{ textAlign: "left", background: "#ffebee", padding: "20px", borderRadius: "8px", overflow: "auto", maxWidth: "800px", margin: "0 auto", border: "1px solid #ef9a9a" }}>
+        <div
+          style={{
+            padding: "40px",
+            color: "#d32f2f",
+            fontFamily: "monospace",
+            textAlign: "center",
+            background: "#fff5f5",
+            minHeight: "100vh",
+          }}
+        >
+          <h1>Something went wrong rendering the app.</h1>
+
+          <pre
+            style={{
+              textAlign: "left",
+              background: "#ffebee",
+              padding: "20px",
+              borderRadius: "8px",
+              overflow: "auto",
+              maxWidth: "800px",
+              margin: "0 auto",
+            }}
+          >
             {this.state.error?.toString()}
           </pre>
         </div>
       );
     }
+
     return this.props.children;
   }
 }
 
-// ─── 2. LAZY LOADED PAGES ───
 const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
 const Programs = lazy(() => import("./pages/Programs"));
@@ -69,44 +90,138 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
-// ─── 3. ANIMATED ROUTES ───
 const AnimatedRoutes = () => {
   const location = useLocation();
 
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Suspense fallback={<IndexSkeleton />}><PageTransition><Index /></PageTransition></Suspense>} />
-        <Route path="/about" element={<Suspense fallback={<AboutSkeleton />}><PageTransition><About /></PageTransition></Suspense>} />
-        <Route path="/programs" element={<Suspense fallback={<ProgramsSkeleton />}><PageTransition><Programs /></PageTransition></Suspense>} />
-        <Route path="/admissions" element={<Suspense fallback={<AdmissionsSkeleton />}><PageTransition><Admissions /></PageTransition></Suspense>} />
-        <Route path="/shop" element={<Suspense fallback={<ShopSkeleton />}><PageTransition><Shop /></PageTransition></Suspense>} />
-        <Route path="/resources" element={<Suspense fallback={<ResourcesSkeleton />}><PageTransition><Resources /></PageTransition></Suspense>} />
-        <Route path="/contact" element={<Suspense fallback={<ContactSkeleton />}><PageTransition><Contact /></PageTransition></Suspense>} />
+        {/* PUBLIC SITE */}
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<IndexSkeleton />}>
+              <PageTransition>
+                <Index />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/about"
+          element={
+            <Suspense fallback={<AboutSkeleton />}>
+              <PageTransition>
+                <About />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/programs"
+          element={
+            <Suspense fallback={<ProgramsSkeleton />}>
+              <PageTransition>
+                <Programs />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/admissions"
+          element={
+            <Suspense fallback={<AdmissionsSkeleton />}>
+              <PageTransition>
+                <Admissions />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/shop"
+          element={
+            <Suspense fallback={<ShopSkeleton />}>
+              <PageTransition>
+                <Shop />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/resources"
+          element={
+            <Suspense fallback={<ResourcesSkeleton />}>
+              <PageTransition>
+                <Resources />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/contact"
+          element={
+            <Suspense fallback={<ContactSkeleton />}>
+              <PageTransition>
+                <Contact />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        <Route
+          path="/news"
+          element={
+            <Suspense fallback={<NewsSkeleton />}>
+              <PageTransition>
+                <News />
+              </PageTransition>
+            </Suspense>
+          }
+        />
+
+        {/* ADMIN LOGIN (PUBLIC) */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        {/* ADMIN AREA (PROTECTED) */}
         <Route path="/admin" element={<AdminLayout />}>
-        <Route path="login" element={<AdminLogin />} />
-        <Route path="dashboard" element={<AdminDashboard />} />
-        <Route path="students" element={<AdminStudents />} />
-        <Route path="students/:id" element={<AdminStudentProfile />} />
-        <Route path="organizations" element={<AdminOrganizations />} />
-        <Route path="organizations/:id" element={<AdminOrganizationProfile />} />
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="students" element={<AdminStudents />} />
+          <Route path="students/:id" element={<AdminStudentProfile />} />
+          <Route path="organizations" element={<AdminOrganizations />} />
+          <Route path="organizations/:id" element={<AdminOrganizationProfile />} />
         </Route>
-        <Route path="/news" element={<Suspense fallback={<NewsSkeleton />}><PageTransition><News /></PageTransition></Suspense>} />
-        <Route path="*" element={<Suspense fallback={<PageSkeleton />}><PageTransition><NotFound /></PageTransition></Suspense>} />
+
+        <Route
+          path="*"
+          element={
+            <Suspense fallback={<PageSkeleton />}>
+              <PageTransition>
+                <NotFound />
+              </PageTransition>
+            </Suspense>
+          }
+        />
       </Routes>
     </AnimatePresence>
   );
 };
 
-// ─── 4. MAIN APP COMPONENT ───
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
+
         <BrowserRouter>
           <ScrollToTop />
+
           <Layout>
             <AnimatedRoutes />
           </Layout>
