@@ -18,8 +18,6 @@ import {
   DropdownMenuItem,
 } from "@/components/animate-ui/components/radix/dropdown-menu";
 
-
-
 const navItems = [
   { label: "Home", path: "/" },
   {
@@ -81,47 +79,53 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   return (
-    <nav className="bg-white sticky top-0 z-50 shadow-sm border-b border-border">
-      <div className="max-w-[1600px] mx-auto flex items-center justify-between py-3 px-4">
-        <Link to="/" className="flex items-center gap-3 hover:opacity-90 transition-opacity">
-          <img
-            src="/logo.png"
-            alt="Kustawi Institute of Technology"
-            className="h-24 w-auto object-contain"
-          />
-          <span className="font-display font-bold text-xl tracking-tight text-primary leading-tight">Kustawi Institute of Technology</span>
+    <nav className="bg-primary sticky top-0 z-50 shadow-md border-b border-primary-dark/30">
+      <div className="max-w-[1600px] mx-auto flex items-center justify-between py-2 px-4 gap-4">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-3 hover:opacity-90 transition-opacity shrink-0">
+          <div className="bg-white rounded-xl p-1.5 shadow-sm">
+            <img
+              src="/logo.png"
+              alt="Kustawi Institute of Technology"
+              className="h-16 w-auto object-contain"
+            />
+          </div>
+          <span className="font-display font-bold text-lg tracking-tight text-white leading-tight hidden xl:block">
+            Kustawi Institute of Technology
+          </span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center">
+        <div className="hidden lg:flex items-center gap-2 flex-1 justify-center">
           <NavigationMenu>
-            <NavigationMenuList className="flex gap-1 relative">
+            <NavigationMenuList className="flex gap-0.5 relative">
               {navItems.map((item) => (
                 <NavigationMenuItem key={item.label} className="relative">
                   {item.children ? (
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <button
-                          className={`group flex items-center gap-1 bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 data-[state=open]:text-secondary data-[state=open]:bg-secondary/10 transition-colors px-4 py-2 rounded-md text-sm outline-none focus:outline-none ${location.pathname === item.path
-                            ? "bg-secondary/10 text-secondary font-bold"
-                            : ""
-                            }`}
+                          className={`group flex items-center gap-1 bg-transparent text-white/80 font-medium hover:text-white hover:bg-white/10 data-[state=open]:text-white data-[state=open]:bg-white/10 transition-colors px-3 py-2 rounded-md text-sm outline-none focus:outline-none ${
+                            location.pathname === item.path
+                              ? "bg-white/15 text-white font-semibold"
+                              : ""
+                          }`}
                         >
                           {item.label}
-                          <ChevronDown className="w-4 h-4 ml-1 opacity-70 transition-transform duration-300 group-hover:translate-y-0.5 group-data-[state=open]:rotate-180 group-data-[state=open]:translate-y-0" />
+                          <ChevronDown className="w-3.5 h-3.5 ml-0.5 opacity-60 transition-transform duration-300 group-hover:translate-y-0.5 group-data-[state=open]:rotate-180 group-data-[state=open]:translate-y-0" />
                         </button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent
                         align="start"
                         sideOffset={8}
                         highlightClassName="bg-secondary/10"
-                        className="w-56 p-1.5 bg-popover/95 backdrop-blur-md rounded-xl shadow-xl border border-border z-50"
+                        className="w-60 p-1.5 bg-white rounded-xl shadow-2xl border border-gray-200 z-50"
                       >
                         {item.children.map((child) => (
                           <DropdownMenuItem
                             key={child.label}
                             onSelect={() => navigate(child.path)}
-                            className="block px-3 py-2 text-sm text-primary focus:bg-transparent focus:text-secondary hover:text-secondary transition-colors rounded-lg cursor-pointer outline-none focus:outline-none focus:ring-0"
+                            className="block px-3 py-2.5 text-sm font-medium text-gray-800 focus:bg-transparent focus:text-secondary hover:text-secondary hover:bg-secondary/8 transition-colors rounded-lg cursor-pointer outline-none focus:outline-none focus:ring-0"
                           >
                             {child.label}
                           </DropdownMenuItem>
@@ -131,10 +135,11 @@ const Navbar = () => {
                   ) : (
                     <Link to={item.path}>
                       <NavigationMenuLink
-                        className={`${navigationMenuTriggerStyle()} bg-transparent text-primary font-medium hover:text-secondary hover:bg-secondary/10 transition-colors ${location.pathname === item.path
-                          ? "bg-secondary/10 text-secondary font-bold"
-                          : ""
-                          }`}
+                        className={`${navigationMenuTriggerStyle()} bg-transparent text-white/80 font-medium hover:text-white hover:bg-white/10 transition-colors text-sm ${
+                          location.pathname === item.path
+                            ? "bg-white/15 text-white font-semibold"
+                            : ""
+                        }`}
                       >
                         {item.label}
                       </NavigationMenuLink>
@@ -146,10 +151,18 @@ const Navbar = () => {
           </NavigationMenu>
         </div>
 
+        {/* Apply Now CTA */}
+        <Link
+          to="/admissions#apply"
+          className="hidden lg:inline-flex items-center gap-1.5 bg-secondary hover:bg-secondary-light text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors shrink-0 shadow-sm"
+        >
+          Apply Now
+        </Link>
+
         {/* Mobile toggle */}
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden text-primary p-2 hover:bg-secondary/10 rounded-md transition-colors"
+          className="lg:hidden text-white p-2 hover:bg-white/10 rounded-md transition-colors"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -157,17 +170,18 @@ const Navbar = () => {
 
       {/* Mobile Nav */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-white border-t border-border max-h-[calc(100vh-80px)] overflow-y-auto shadow-lg">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-primary border-t border-white/10 max-h-[calc(100vh-80px)] overflow-y-auto shadow-2xl">
           {navItems.map((item) => (
-            <div key={item.label}>
+            <div key={item.label} className="border-b border-white/5 last:border-0">
               <div className="flex items-center justify-between">
                 <Link
                   to={item.path}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-4 py-3 text-sm font-medium flex-1 transition-colors ${location.pathname === item.path
-                    ? "text-secondary bg-secondary/10"
-                    : "text-primary hover:bg-secondary/10 hover:text-secondary"
-                    }`}
+                  className={`block px-5 py-3.5 text-sm font-medium flex-1 transition-colors ${
+                    location.pathname === item.path
+                      ? "text-secondary bg-white/5"
+                      : "text-white/80 hover:bg-white/5 hover:text-white"
+                  }`}
                 >
                   {item.label}
                 </Link>
@@ -178,26 +192,28 @@ const Navbar = () => {
                         openDropdown === item.label ? null : item.label
                       )
                     }
-                    className="px-4 py-3 text-primary w-12 flex justify-center items-center hover:bg-secondary/10 hover:text-secondary transition-colors"
+                    className="px-4 py-3.5 text-white/60 w-12 flex justify-center items-center hover:bg-white/5 hover:text-white transition-colors"
                   >
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform ${openDropdown === item.label ? "rotate-180" : ""
-                        }`}
+                      className={`w-4 h-4 transition-transform ${
+                        openDropdown === item.label ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
                 )}
               </div>
               {item.children && openDropdown === item.label && (
-                <div className="bg-muted/30 pl-6 border-l-2 border-secondary/20 ml-4 mb-2">
+                <div className="bg-black/20 pl-5 border-l-2 border-secondary/40 ml-4 mb-1">
                   {item.children.map((child) => (
                     <Link
                       key={child.label}
                       to={child.path}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block px-4 py-2 text-sm transition-colors ${location.pathname === child.path
-                        ? "text-secondary font-bold"
-                        : "text-primary hover:bg-secondary/10 hover:text-secondary"
-                        }`}
+                      className={`block px-4 py-2.5 text-sm transition-colors ${
+                        location.pathname === child.path
+                          ? "text-secondary font-semibold"
+                          : "text-white/70 hover:text-white"
+                      }`}
                     >
                       {child.label}
                     </Link>
@@ -206,6 +222,16 @@ const Navbar = () => {
               )}
             </div>
           ))}
+          {/* Mobile Apply Now */}
+          <div className="p-4">
+            <Link
+              to="/admissions#apply"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="block w-full text-center bg-secondary hover:bg-secondary-light text-white font-semibold text-sm px-5 py-3 rounded-lg transition-colors"
+            >
+              Apply Now
+            </Link>
+          </div>
         </div>
       )}
     </nav>

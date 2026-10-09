@@ -5,79 +5,129 @@ import { faFacebook, faInstagram, faLinkedin, faXTwitter, faTiktok } from "@fort
 
 const Footer = () => {
   return (
-    <footer className="bg-[hsl(32_100%_25%)] text-primary-foreground border-t border-border py-6">
-      <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+    <footer className="bg-primary text-white border-t border-white/10">
+      <div className="container mx-auto px-4 pt-12 pb-6">
+        <div className="grid md:grid-cols-4 gap-10 mb-10">
+          {/* Brand column */}
           <div className="flex flex-col gap-4">
             <Link to="/" className="inline-block w-fit">
-              <img
-                src="/logo.png"
-                alt="Kustawi Institute of Technology"
-                className="h-48 w-auto object-contain"
-              />
+              <div className="bg-white rounded-xl p-2 shadow-sm inline-block">
+                <img
+                  src="/logo.png"
+                  alt="Kustawi Institute of Technology"
+                  className="h-32 w-auto object-contain"
+                />
+              </div>
             </Link>
-            <p className="text-sm text-primary-foreground/70">
-              Bridging the digital skills gap. Empowering previously disadvantaged talent.
+            <p className="text-sm text-white/60 leading-relaxed font-body">
+              Bridging the digital skills gap. Empowering previously disadvantaged talent across Zimbabwe and Africa.
             </p>
-            <div className="flex gap-4 mt-2">
-              <a href="#" className="text-primary-foreground/60 hover:text-secondary transition-colors">
-                <FontAwesomeIcon icon={faFacebook} className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-primary-foreground/60 hover:text-secondary transition-colors">
-                <FontAwesomeIcon icon={faInstagram} className="w-5 h-5" />
-              </a>
-              <a href="https://www.linkedin.com/company/kustawi-institute-of-technology/" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-secondary transition-colors">
-                <FontAwesomeIcon icon={faLinkedin} className="w-5 h-5" />
-              </a>
-              <a href="#" className="text-primary-foreground/60 hover:text-secondary transition-colors">
-                <FontAwesomeIcon icon={faXTwitter} className="w-5 h-5" />
-              </a>
-              <a href="https://www.tiktok.com/@kustawi6?_r=1&_t=ZS-94ni0wgQQ8W" target="_blank" rel="noopener noreferrer" className="text-primary-foreground/60 hover:text-secondary transition-colors">
-                <FontAwesomeIcon icon={faTiktok} className="w-5 h-5" />
-              </a>
+            {/* Social icons */}
+            <div className="flex gap-3 mt-1">
+              {[
+                { href: "#", icon: faFacebook, label: "Facebook" },
+                { href: "#", icon: faInstagram, label: "Instagram" },
+                {
+                  href: "https://www.linkedin.com/company/kustawi-institute-of-technology/",
+                  icon: faLinkedin,
+                  label: "LinkedIn",
+                  external: true,
+                },
+                { href: "#", icon: faXTwitter, label: "X (Twitter)" },
+                {
+                  href: "https://www.tiktok.com/@kustawi6?_r=1&_t=ZS-94ni0wgQQ8W",
+                  icon: faTiktok,
+                  label: "TikTok",
+                  external: true,
+                },
+              ].map(({ href, icon, label, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="w-8 h-8 rounded-lg bg-white/8 hover:bg-secondary flex items-center justify-center transition-colors text-white/60 hover:text-white"
+                >
+                  <FontAwesomeIcon icon={icon} className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </div>
+
+          {/* Quick Links */}
           <div>
-            <h4 className="font-display font-semibold text-primary-foreground mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li><Link to="/programs" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">Programs</Link></li>
-              <li><Link to="/admissions" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">Admissions</Link></li>
-              <li><Link to="/resources" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">Resources</Link></li>
-              <li><Link to="/shop" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">Shop</Link></li>
+            <h4 className="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+            <ul className="space-y-2.5">
+              {[
+                { label: "Programmes", to: "/programs" },
+                { label: "Admissions", to: "/admissions" },
+                { label: "Resources", to: "/resources" },
+                { label: "Shop", to: "/shop" },
+              ].map(({ label, to }) => (
+                <li key={label}>
+                  <Link to={to} className="text-sm text-white/60 hover:text-secondary transition-colors font-body">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
+
+          {/* Support */}
           <div>
-            <h4 className="font-display font-semibold text-primary-foreground mb-4">Support</h4>
-            <ul className="space-y-2">
-              <li><Link to="/about" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">About Us</Link></li>
-              <li><Link to="/contact" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">Contact</Link></li>
-              <li><Link to="/news" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">News & Updates</Link></li>
-              <li><Link to="/admissions#faqs" className="text-sm text-primary-foreground/70 hover:text-secondary transition-colors">FAQs</Link></li>
+            <h4 className="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Support</h4>
+            <ul className="space-y-2.5">
+              {[
+                { label: "About Us", to: "/about" },
+                { label: "Contact", to: "/contact" },
+                { label: "News & Updates", to: "/news" },
+                { label: "FAQs", to: "/admissions#faqs" },
+              ].map(({ label, to }) => (
+                <li key={label}>
+                  <Link to={to} className="text-sm text-white/60 hover:text-secondary transition-colors font-body">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
+
+          {/* Contact Info */}
           <div>
-            <h4 className="font-display font-semibold text-primary-foreground mb-4">Contact Info</h4>
+            <h4 className="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Contact</h4>
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-secondary" />
-                <span className="text-sm text-primary-foreground/70">Chitungwiza</span>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
+                <span className="text-sm text-white/60 font-body">Chitungwiza, Zimbabwe</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-secondary" />
-                <div className="flex flex-col text-sm text-primary-foreground/70">
+              <div className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
+                <div className="flex flex-col text-sm text-white/60 font-body gap-0.5">
                   <span>+263 777 996 402</span>
                   <span>+27 83 708 2515</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-secondary" />
-                <span className="text-sm text-primary-foreground/70">info@kit.ac.zw</span>
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-secondary shrink-0" />
+                <a href="mailto:info@kit.ac.zw" className="text-sm text-white/60 hover:text-secondary transition-colors font-body">
+                  info@kit.ac.zw
+                </a>
               </div>
             </div>
+            {/* Apply Now CTA in footer */}
+            <Link
+              to="/admissions#apply"
+              className="inline-flex mt-6 bg-secondary hover:bg-secondary-light text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors"
+            >
+              Apply Now →
+            </Link>
           </div>
         </div>
-        <div className="border-t border-primary-foreground/20 pt-6 text-center text-sm text-primary-foreground/60">
-          © {new Date().getFullYear()} Kustawi Institute of Technology. All rights reserved.
+
+        {/* Bottom bar */}
+        <div className="border-t border-white/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/40 font-body">
+          <span>© {new Date().getFullYear()} Kustawi Institute of Technology. All rights reserved.</span>
+          <span className="hidden sm:block">Zimbabwe's Industry-Ready Digital Institute</span>
         </div>
       </div>
     </footer>
