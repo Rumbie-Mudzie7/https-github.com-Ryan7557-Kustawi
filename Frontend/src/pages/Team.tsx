@@ -1,35 +1,47 @@
 import { motion } from "framer-motion";
 import { Linkedin, Mail } from "lucide-react";
 
-import rumbidzayi from "@/assets/Rumbidzayi Matsa.jpeg";
-import selter from "@/assets/Selter Matsa.jpeg";
+import revSMatsa from "@/assets/Rev S Matsa.jpeg";
+import princeTanakaMatsa from "@/assets/Prince Tanaka Matsa.jpg";
+import rumbidzayiMudziviri from "@/assets/Rumbidzayi Mudziviri.jpeg";
 import tendai from "@/assets/Tendai Nyandoro.jpeg";
-import julius from "@/assets/julius Mashanda.jpeg";
+import julius from "@/assets/Julius Mashanda.jpg";
 
 const team = [
   {
-    name: "Selter Matsa",
+    name: "Rev S Matsa",
     role: "Chief Executive Officer",
     bio: "Visionary leader driving Kustawi's mission to equip Africa's next generation with future-ready digital skills.",
-    image: selter,
+    image: revSMatsa,
+    objectPosition: "object-top",
   },
   {
-    name: "Rumbidzayi Matsa",
+    name: "Prince Tanaka Matsa",
     role: "Director of Programmes",
     bio: "Passionate educator and curriculum designer ensuring every programme meets industry and learner needs.",
-    image: rumbidzayi,
+    image: princeTanakaMatsa,
+    objectPosition: "object-center",
+  },
+  {
+    name: "Rumbidzayi Mudziviri",
+    role: "Director of Programmes",
+    bio: "Passionate educator and curriculum designer ensuring every programme meets industry and learner needs.",
+    image: rumbidzayiMudziviri,
+    objectPosition: "object-top",
   },
   {
     name: "Tendai Nyandoro",
     role: "Head of Technology",
     bio: "Technology strategist overseeing Kustawi's digital infrastructure, virtual labs, and learning platforms.",
     image: tendai,
+    objectPosition: "object-top",
   },
   {
     name: "Julius Mashanda",
     role: "Liaison Officer",
     bio: "Builds and nurtures strategic industry alliances that create real-world pathways for Kustawi graduates.",
     image: julius,
+    objectPosition: "object-center",
   },
 ];
 
@@ -92,11 +104,11 @@ const Team = () => {
               className="bg-card border border-border rounded-2xl overflow-hidden flex flex-col"
             >
               {/* Photo */}
-              <div className="bg-muted">
+              <div className="bg-muted h-80 overflow-hidden">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-full h-auto object-contain transition-transform duration-500 hover:scale-105"
+                  className={`w-full h-full object-cover ${member.objectPosition} transition-transform duration-500 hover:scale-105`}
                 />
               </div>
 

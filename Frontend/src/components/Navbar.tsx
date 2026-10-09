@@ -70,6 +70,7 @@ const navItems = [
       { label: "Alumni Success Stories", path: "/news#alumni" },
     ],
   },
+  { label: "Team", path: "/team" },
   { label: "Contact", path: "/contact" },
 ];
 
