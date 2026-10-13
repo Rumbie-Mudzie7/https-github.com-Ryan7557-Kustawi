@@ -83,13 +83,11 @@ const Navbar = () => {
       <div className="max-w-[1600px] mx-auto flex items-center justify-between py-2 px-4 gap-4">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 hover:opacity-90 transition-opacity shrink-0">
-          <div className="bg-white rounded-xl p-1.5 shadow-sm">
-            <img
-              src="/logo.png"
-              alt="Kustawi Institute of Technology"
-              className="h-16 w-auto object-contain"
-            />
-          </div>
+          <img
+            src="/logo.png"
+            alt="Kustawi Institute of Technology"
+            className="h-16 w-auto object-contain bg-transparent"
+          />
           <span className="font-display font-bold text-lg tracking-tight text-white leading-tight hidden xl:block">
             Kustawi Institute of Technology
           </span>

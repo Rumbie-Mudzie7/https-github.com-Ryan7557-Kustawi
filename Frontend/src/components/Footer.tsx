@@ -11,13 +11,11 @@ const Footer = () => {
           {/* Brand column */}
           <div className="flex flex-col gap-4">
             <Link to="/" className="inline-block w-fit">
-              <div className="bg-white rounded-xl p-2 shadow-sm inline-block">
-                <img
-                  src="/logo.png"
-                  alt="Kustawi Institute of Technology"
-                  className="h-32 w-auto object-contain"
-                />
-              </div>
+              <img
+                src="/logo.png"
+                alt="Kustawi Institute of Technology"
+                className="h-32 w-auto object-contain bg-transparent"
+              />
             </Link>
             <p className="text-sm text-white/60 leading-relaxed font-body">
               Bridging the digital skills gap. Empowering previously disadvantaged talent across Zimbabwe and Africa.

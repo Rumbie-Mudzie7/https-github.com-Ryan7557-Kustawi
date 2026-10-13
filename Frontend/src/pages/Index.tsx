@@ -69,13 +69,17 @@ const Index = () => {
       {/* ── Hero ── */}
       <section className="relative h-[88vh] min-h-[520px] flex items-center">
         <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1562910859-be83f1df7b56?w=1400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0"
-            alt="Students collaborating on technology projects"
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
             className="w-full h-full object-cover object-top"
-          />
+          >
+            <source src="/kustawi-highlight-reel.mp4" type="video/mp4" />
+          </video>
           {/* Controlled navy gradient — students are visible */}
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-primary/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-primary/30 pointer-events-none" />
         </div>
 
         <div className="relative container mx-auto px-4">
