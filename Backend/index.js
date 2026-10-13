@@ -4,7 +4,8 @@ const helmet = require('helmet');
 const dotenv = require('dotenv');
 const chatRoutes = require('./routes/chatRoutes');
 
-dotenv.config();
+const path = require('path');
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -19,10 +20,14 @@ app.use('/api', chatRoutes);
 
 // Root Endpoint
 app.get('/', (req, res) => {
-    res.send('Hello World!');
+    res.send('KIT Chatbot API is running');
 });
 
-// Start Server
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+// Start Server locally if not running in a serverless environment like Vercel
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
+
+module.exports = app;
