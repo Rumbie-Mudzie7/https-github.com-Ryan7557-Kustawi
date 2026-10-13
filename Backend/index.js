@@ -11,12 +11,17 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(cors());
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json());
 app.use(helmet());
 
-// Register API Routes
+// Register API Routes (mount on both /api and root to handle Vercel serverless pathing)
 app.use('/api', chatRoutes);
+app.use('/', chatRoutes);
 
 // Root Endpoint
 app.get('/', (req, res) => {
