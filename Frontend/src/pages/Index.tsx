@@ -68,7 +68,7 @@ const Index = () => {
     <div className="overflow-hidden">
       {/* ── Hero ── */}
       <section className="relative h-[88vh] min-h-[520px] flex items-center">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 overflow-hidden">
           <video
             autoPlay
             muted
@@ -80,9 +80,13 @@ const Index = () => {
           </video>
           {/* Controlled navy gradient — students are visible */}
           <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-primary/30 pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none bg-white/20 backdrop-blur-sm"
+          />
         </div>
 
-        <div className="relative container mx-auto px-4">
+        <div className="relative z-10 container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

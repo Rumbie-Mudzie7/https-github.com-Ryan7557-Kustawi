@@ -24,33 +24,69 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [initial, setInitial] = useState<UIMessage[]>([]);
   const [loadingThread, setLoadingThread] = useState(false);
+  const [threadError, setThreadError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
   const savedCountRef = useRef(0);
 
   // Initial bootstrap
   useEffect(() => {
-    (async () => {
-      const t = await listThreads();
-      if (t.length === 0) {
-        const id = await createThread("Welcome");
-        setThreads([{ id, title: "Welcome", updated_at: new Date().toISOString() }]);
-        setActiveId(id);
-      } else {
-        setThreads(t);
-        setActiveId(t[0].id);
+    let cancelled = false;
+    const bootstrap = async () => {
+      setThreadError(null);
+      try {
+        const t = await listThreads();
+        if (cancelled) return;
+        if (t.length === 0) {
+          const id = await createThread("Welcome");
+          if (cancelled) return;
+          setThreads([{ id, title: "Welcome", updated_at: new Date().toISOString() }]);
+          setActiveId(id);
+        } else {
+          setThreads(t);
+          setActiveId(t[0].id);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setThreadError(error instanceof Error ? error.message : "Unable to connect to chat storage.");
+        }
       }
-    })();
-  }, []);
+    };
+    void bootstrap();
+    return () => { cancelled = true; };
+  }, [retryCount]);
 
   // Load messages on thread switch
   useEffect(() => {
     if (!activeId) return;
+    let cancelled = false;
     setLoadingThread(true);
-    loadMessages(activeId).then((msgs) => {
-      setInitial(msgs);
-      savedCountRef.current = msgs.length;
-      setLoadingThread(false);
-    });
-  }, [activeId]);
+    setThreadError(null);
+    loadMessages(activeId)
+      .then((msgs) => {
+        if (cancelled) return;
+        setInitial(msgs);
+        savedCountRef.current = msgs.length;
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setThreadError(error instanceof Error ? error.message : "Unable to load this conversation.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingThread(false);
+      });
+    return () => { cancelled = true; };
+  }, [activeId, retryCount]);
+
+  if (threadError) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+        <p className="text-sm text-destructive">Chat could not connect to its conversation store.</p>
+        <p className="max-w-sm text-xs text-muted-foreground">{threadError}</p>
+        <Button size="sm" onClick={() => setRetryCount((count) => count + 1)}>Retry</Button>
+      </div>
+    );
+  }
 
   if (!activeId || loadingThread) {
     return (
@@ -116,7 +152,9 @@ function ChatShell({
   savedCountRef: React.MutableRefObject<number>;
   onTitleSet: (title: string) => void;
 }) {
-  const transport = useMemo(() => new DefaultChatTransport({ api: "http://localhost:5000/api/chat" }), []);
+  const transport = useMemo(() => new DefaultChatTransport({
+    api: import.meta.env.VITE_CHAT_API_URL || (import.meta.env.DEV ? "http://localhost:5000/api/chat" : "/api/chat"),
+  }), []);
   
   const chatObj = useChat({
     id: threadId,
@@ -124,7 +162,7 @@ function ChatShell({
     transport,
   });
   
-  const { messages, status, error } = chatObj;
+  const { messages, status, error, sendMessage } = chatObj;
 
 
 
@@ -170,14 +208,7 @@ function ChatShell({
     if (!text || busy) return;
     setInput("");
     
-    const chatHelpers = chatObj as any;
-    if (chatHelpers.append) {
-      await chatHelpers.append({ role: 'user', content: text });
-    } else if (chatHelpers.sendMessage) {
-      await chatHelpers.sendMessage({ role: 'user', parts: [{ type: 'text', text }] });
-    } else {
-      console.error("No append or sendMessage method found on useChat return object");
-    }
+    await sendMessage({ text });
   };
 
   return (
@@ -237,14 +268,7 @@ function ChatShell({
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
           {messages.length === 0 && (
-            <EmptyState onPick={(q) => {
-              const chatHelpers = chatObj as any;
-              if (chatHelpers.append) {
-                chatHelpers.append({ role: 'user', content: q });
-              } else if (chatHelpers.sendMessage) {
-                chatHelpers.sendMessage({ role: 'user', parts: [{ type: 'text', text: q }] });
-              }
-            }} />
+            <EmptyState onPick={(q) => { void sendMessage({ text: q }); }} />
           )}
           {messages.map((m) => (
             <Message key={m.id} m={m as any} />
