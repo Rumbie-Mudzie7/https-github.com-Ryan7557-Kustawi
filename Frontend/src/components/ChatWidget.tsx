@@ -30,6 +30,7 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
 
   // Initial bootstrap
   useEffect(() => {
+<<<<<<< HEAD
     let cancelled = false;
     const bootstrap = async () => {
       setThreadError(null);
@@ -39,12 +40,23 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
         if (t.length === 0) {
           const id = await createThread("Welcome");
           if (cancelled) return;
+=======
+    let active = true;
+    (async () => {
+      try {
+        const t = await listThreads();
+        if (!active) return;
+        if (t.length === 0) {
+          const id = await createThread("Welcome");
+          if (!active) return;
+>>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
           setThreads([{ id, title: "Welcome", updated_at: new Date().toISOString() }]);
           setActiveId(id);
         } else {
           setThreads(t);
           setActiveId(t[0].id);
         }
+<<<<<<< HEAD
       } catch (error) {
         if (!cancelled) {
           setThreadError(error instanceof Error ? error.message : "Unable to connect to chat storage.");
@@ -54,10 +66,25 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
     void bootstrap();
     return () => { cancelled = true; };
   }, [retryCount]);
+=======
+      } catch (err) {
+        console.warn("Could not connect to Supabase chat threads, falling back to guest mode:", err);
+        if (!active) return;
+        const fallbackId = "guest-" + Date.now();
+        setThreads([{ id: fallbackId, title: "New chat", updated_at: new Date().toISOString() }]);
+        setActiveId(fallbackId);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+>>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
 
   // Load messages on thread switch
   useEffect(() => {
     if (!activeId) return;
+<<<<<<< HEAD
     let cancelled = false;
     setLoadingThread(true);
     setThreadError(null);
@@ -87,6 +114,28 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
       </div>
     );
   }
+=======
+    if (activeId.startsWith("guest-")) {
+      setInitial([]);
+      savedCountRef.current = 0;
+      setLoadingThread(false);
+      return;
+    }
+    setLoadingThread(true);
+    loadMessages(activeId)
+      .then((msgs) => {
+        setInitial(msgs);
+        savedCountRef.current = msgs.length;
+      })
+      .catch((err) => {
+        console.warn("Could not load messages from Supabase:", err);
+        setInitial([]);
+      })
+      .finally(() => {
+        setLoadingThread(false);
+      });
+  }, [activeId]);
+>>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
 
   if (!activeId || loadingThread) {
     return (
@@ -104,19 +153,32 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
       threads={threads}
       compact={compact}
       onNewThread={async () => {
-        const id = await createThread();
-        setThreads((p) => [{ id, title: "New chat", updated_at: new Date().toISOString() }, ...p]);
-        setActiveId(id);
+        try {
+          const id = await createThread();
+          setThreads((p) => [{ id, title: "New chat", updated_at: new Date().toISOString() }, ...p]);
+          setActiveId(id);
+        } catch (err) {
+          console.warn("Could not create thread on database, creating guest thread:", err);
+          const id = "guest-" + Date.now();
+          setThreads((p) => [{ id, title: "New chat", updated_at: new Date().toISOString() }, ...p]);
+          setActiveId(id);
+        }
       }}
       onSelect={(id) => setActiveId(id)}
       onDelete={async (id) => {
-        await deleteThread(id);
+        try {
+          if (!id.startsWith("guest-")) {
+            await deleteThread(id);
+          }
+        } catch (err) {
+          console.warn("Could not delete thread on database:", err);
+        }
         const next = threads.filter((t) => t.id !== id);
         setThreads(next);
         if (id === activeId) {
           if (next.length) setActiveId(next[0].id);
           else {
-            const nid = await createThread();
+            const nid = "guest-" + Date.now();
             setThreads([{ id: nid, title: "New chat", updated_at: new Date().toISOString() }]);
             setActiveId(nid);
           }
@@ -124,7 +186,11 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
       }}
       savedCountRef={savedCountRef}
       onTitleSet={(title) => {
-        renameThread(activeId, title);
+        if (!activeId.startsWith("guest-")) {
+          renameThread(activeId, title).catch((err) =>
+            console.warn("Could not update thread title in database:", err)
+          );
+        }
         setThreads((p) => p.map((t) => (t.id === activeId ? { ...t, title } : t)));
       }}
     />
@@ -152,9 +218,20 @@ function ChatShell({
   savedCountRef: React.MutableRefObject<number>;
   onTitleSet: (title: string) => void;
 }) {
+<<<<<<< HEAD
   const transport = useMemo(() => new DefaultChatTransport({
     api: import.meta.env.VITE_CHAT_API_URL || (import.meta.env.DEV ? "http://localhost:5000/api/chat" : "/api/chat"),
   }), []);
+=======
+  const transport = useMemo(() => {
+    const chatApi =
+      import.meta.env.VITE_CHAT_API_URL ||
+      (import.meta.env.VITE_API_BASE_URL
+        ? `${import.meta.env.VITE_API_BASE_URL.replace(/\/api\/admin\/?$/, "")}/api/chat`
+        : "http://localhost:5000/api/chat");
+    return new DefaultChatTransport({ api: chatApi });
+  }, []);
+>>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
   
   const chatObj = useChat({
     id: threadId,
@@ -179,9 +256,18 @@ function ChatShell({
     const saved = savedCountRef.current;
     const newOnes = messages.slice(saved);
     if (newOnes.length === 0) return;
-    appendMessages(threadId, newOnes as any, saved).then(() => {
+    if (!threadId.startsWith("guest-")) {
+      appendMessages(threadId, newOnes as any, saved)
+        .then(() => {
+          savedCountRef.current = messages.length;
+        })
+        .catch((err) => {
+          console.warn("Could not save messages to database:", err);
+          savedCountRef.current = messages.length;
+        });
+    } else {
       savedCountRef.current = messages.length;
-    });
+    }
     // First user message becomes title
     if (!titleSetRef.current) {
       const firstUser = messages.find((m) => m.role === "user");
