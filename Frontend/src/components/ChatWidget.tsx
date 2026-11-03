@@ -30,7 +30,6 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
 
   // Initial bootstrap
   useEffect(() => {
-<<<<<<< HEAD
     let cancelled = false;
     const bootstrap = async () => {
       setThreadError(null);
@@ -40,23 +39,12 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
         if (t.length === 0) {
           const id = await createThread("Welcome");
           if (cancelled) return;
-=======
-    let active = true;
-    (async () => {
-      try {
-        const t = await listThreads();
-        if (!active) return;
-        if (t.length === 0) {
-          const id = await createThread("Welcome");
-          if (!active) return;
->>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
           setThreads([{ id, title: "Welcome", updated_at: new Date().toISOString() }]);
           setActiveId(id);
         } else {
           setThreads(t);
           setActiveId(t[0].id);
         }
-<<<<<<< HEAD
       } catch (error) {
         if (!cancelled) {
           setThreadError(error instanceof Error ? error.message : "Unable to connect to chat storage.");
@@ -66,28 +54,19 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
     void bootstrap();
     return () => { cancelled = true; };
   }, [retryCount]);
-=======
-      } catch (err) {
-        console.warn("Could not connect to Supabase chat threads, falling back to guest mode:", err);
-        if (!active) return;
-        const fallbackId = "guest-" + Date.now();
-        setThreads([{ id: fallbackId, title: "New chat", updated_at: new Date().toISOString() }]);
-        setActiveId(fallbackId);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
->>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
 
   // Load messages on thread switch
   useEffect(() => {
     if (!activeId) return;
-<<<<<<< HEAD
     let cancelled = false;
     setLoadingThread(true);
     setThreadError(null);
+    if (activeId.startsWith("guest-")) {
+      setInitial([]);
+      savedCountRef.current = 0;
+      setLoadingThread(false);
+      return () => { cancelled = true; };
+    }
     loadMessages(activeId)
       .then((msgs) => {
         if (cancelled) return;
@@ -114,28 +93,6 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
       </div>
     );
   }
-=======
-    if (activeId.startsWith("guest-")) {
-      setInitial([]);
-      savedCountRef.current = 0;
-      setLoadingThread(false);
-      return;
-    }
-    setLoadingThread(true);
-    loadMessages(activeId)
-      .then((msgs) => {
-        setInitial(msgs);
-        savedCountRef.current = msgs.length;
-      })
-      .catch((err) => {
-        console.warn("Could not load messages from Supabase:", err);
-        setInitial([]);
-      })
-      .finally(() => {
-        setLoadingThread(false);
-      });
-  }, [activeId]);
->>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
 
   if (!activeId || loadingThread) {
     return (
@@ -218,24 +175,17 @@ function ChatShell({
   savedCountRef: React.MutableRefObject<number>;
   onTitleSet: (title: string) => void;
 }) {
-<<<<<<< HEAD
-  const transport = useMemo(() => new DefaultChatTransport({
-    api: import.meta.env.VITE_CHAT_API_URL || (import.meta.env.DEV ? "http://localhost:5000/api/chat" : "/api/chat"),
-  }), []);
-=======
   const transport = useMemo(() => {
-    const chatApi =
+    const apiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/admin\/?$/, "").replace(/\/$/, "");
+    const api =
       import.meta.env.VITE_CHAT_API_URL ||
-      (import.meta.env.VITE_API_BASE_URL
-        ? `${import.meta.env.VITE_API_BASE_URL.replace(/\/api\/admin\/?$/, "")}/api/chat`
-        : "http://localhost:5000/api/chat");
-    return new DefaultChatTransport({ api: chatApi });
+      (apiBase ? `${apiBase}/api/chat` : import.meta.env.DEV ? "http://localhost:5000/api/chat" : "/api/chat");
+    return new DefaultChatTransport({ api });
   }, []);
->>>>>>> d4b611cee69c6ce3fd9915115d48e6c2510469bc
   
   const chatObj = useChat({
     id: threadId,
-    messages: initialMessages as any,
+    messages: initialMessages,
     transport,
   });
   
@@ -257,7 +207,7 @@ function ChatShell({
     const newOnes = messages.slice(saved);
     if (newOnes.length === 0) return;
     if (!threadId.startsWith("guest-")) {
-      appendMessages(threadId, newOnes as any, saved)
+      appendMessages(threadId, newOnes, saved)
         .then(() => {
           savedCountRef.current = messages.length;
         })
@@ -272,7 +222,7 @@ function ChatShell({
     if (!titleSetRef.current) {
       const firstUser = messages.find((m) => m.role === "user");
       if (firstUser) {
-        const text = textOf(firstUser as any).slice(0, 60) || "New chat";
+        const text = textOf(firstUser).slice(0, 60) || "New chat";
         onTitleSet(text);
         titleSetRef.current = true;
       }
@@ -357,7 +307,7 @@ function ChatShell({
             <EmptyState onPick={(q) => { void sendMessage({ text: q }); }} />
           )}
           {messages.map((m) => (
-            <Message key={m.id} m={m as any} />
+            <Message key={m.id} m={m} />
           ))}
           {status === "submitted" && (
             <div className="text-sm text-muted-foreground italic animate-pulse">Thinking…</div>
@@ -426,9 +376,7 @@ function EmptyState({ onPick }: { onPick: (q: string) => void }) {
 
 function Message({ m }: { m: UIMessage }) {
   const isUser = m.role === "user";
-  
-  // Use parts if available, otherwise fallback to content (for standard useChat)
-  const parts = m.parts || [{ type: "text", text: (m as any).content }];
+  const parts = m.parts;
   
   return (
     <div className={cn("flex", isUser ? "justify-end" : "justify-start")}>
@@ -462,10 +410,7 @@ function Message({ m }: { m: UIMessage }) {
 }
 
 function textOf(m: UIMessage): string {
-  if (m.parts) {
-    return m.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ").trim();
-  }
-  return (m as any).content || "";
+  return m.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ").trim();
 }
 
 // Global Floating Chat Wrapper
