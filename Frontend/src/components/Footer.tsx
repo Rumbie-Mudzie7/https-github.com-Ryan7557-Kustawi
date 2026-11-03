@@ -5,7 +5,7 @@ import { faFacebook, faInstagram, faLinkedin, faXTwitter, faTiktok } from "@fort
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-white border-t border-white/10">
+    <footer className="bg-white text-primary border-t border-primary/10">
       <div className="container mx-auto px-4 pt-12 pb-6">
         <div className="grid md:grid-cols-4 gap-10 mb-10">
           {/* Brand column */}
@@ -17,7 +17,7 @@ const Footer = () => {
                 className="h-32 w-auto object-contain bg-transparent"
               />
             </Link>
-            <p className="text-sm text-white/60 leading-relaxed font-body">
+            <p className="text-sm text-primary/70 leading-relaxed font-body">
               Bridging the digital skills gap. Empowering previously disadvantaged talent across Zimbabwe and Africa.
             </p>
             {/* Social icons */}
@@ -44,7 +44,7 @@ const Footer = () => {
                   href={href}
                   aria-label={label}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="w-8 h-8 rounded-lg bg-white/8 hover:bg-secondary flex items-center justify-center transition-colors text-white/60 hover:text-white"
+                  className="w-8 h-8 rounded-lg bg-primary/5 hover:bg-secondary flex items-center justify-center transition-colors text-primary/70 hover:text-white"
                 >
                   <FontAwesomeIcon icon={icon} className="w-4 h-4" />
                 </a>
@@ -54,7 +54,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+            <h4 className="font-display font-semibold text-primary mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
             <ul className="space-y-2.5">
               {[
                 { label: "Programmes", to: "/programs" },
@@ -63,7 +63,7 @@ const Footer = () => {
                 { label: "Shop", to: "/shop" },
               ].map(({ label, to }) => (
                 <li key={label}>
-                  <Link to={to} className="text-sm text-white/60 hover:text-secondary transition-colors font-body">
+                  <Link to={to} className="text-sm text-primary/70 hover:text-secondary transition-colors font-body">
                     {label}
                   </Link>
                 </li>
@@ -73,7 +73,7 @@ const Footer = () => {
 
           {/* Support */}
           <div>
-            <h4 className="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Support</h4>
+            <h4 className="font-display font-semibold text-primary mb-4 text-sm uppercase tracking-wider">Support</h4>
             <ul className="space-y-2.5">
               {[
                 { label: "About Us", to: "/about" },
@@ -82,7 +82,7 @@ const Footer = () => {
                 { label: "FAQs", to: "/admissions#faqs" },
               ].map(({ label, to }) => (
                 <li key={label}>
-                  <Link to={to} className="text-sm text-white/60 hover:text-secondary transition-colors font-body">
+                  <Link to={to} className="text-sm text-primary/70 hover:text-secondary transition-colors font-body">
                     {label}
                   </Link>
                 </li>
@@ -92,22 +92,22 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-display font-semibold text-white mb-4 text-sm uppercase tracking-wider">Contact</h4>
+            <h4 className="font-display font-semibold text-primary mb-4 text-sm uppercase tracking-wider">Contact</h4>
             <div className="space-y-3">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
-                <span className="text-sm text-white/60 font-body">Chitungwiza, Zimbabwe</span>
+                <span className="text-sm text-primary/70 font-body">Chitungwiza, Zimbabwe</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
-                <div className="flex flex-col text-sm text-white/60 font-body gap-0.5">
+                <div className="flex flex-col text-sm text-primary/70 font-body gap-0.5">
                   <span>+263 777 996 402</span>
                   <span>+27 83 708 2515</span>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-secondary shrink-0" />
-                <a href="mailto:info@kit.ac.zw" className="text-sm text-white/60 hover:text-secondary transition-colors font-body">
+                <a href="mailto:info@kit.ac.zw" className="text-sm text-primary/70 hover:text-secondary transition-colors font-body">
                   info@kit.ac.zw
                 </a>
               </div>
@@ -123,7 +123,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/40 font-body">
+        <div className="border-t border-primary/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-primary/60 font-body">
           <span>© {new Date().getFullYear()} Kustawi Institute of Technology. All rights reserved.</span>
           <span className="hidden sm:block">Zimbabwe's Industry-Ready Digital Institute</span>
         </div>
