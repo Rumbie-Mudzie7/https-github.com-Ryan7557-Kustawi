@@ -68,22 +68,16 @@ const Index = () => {
     <div className="overflow-hidden">
       {/* ── Hero ── */}
       <section className="relative h-[88vh] min-h-[520px] flex items-center">
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden bg-black">
           <video
             autoPlay
             muted
             loop
             playsInline
-            className="w-full h-full object-cover object-top"
+            className="block w-full h-full object-cover object-top"
           >
             <source src="/kustawi-highlight-reel.mp4" type="video/mp4" />
           </video>
-          {/* Controlled navy gradient — students are visible */}
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/60 to-primary/30 pointer-events-none" />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 pointer-events-none bg-white/20 backdrop-blur-sm"
-          />
         </div>
 
         <div className="relative z-10 container mx-auto px-4">
