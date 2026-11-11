@@ -1,0 +1,6 @@
+[2026-11-09T11:38:17.003Z] [INIT] Deep Copilot debug log started. file=d:\projects\Kustawi\.deep-copilot\logs\session-2026-11-09T11-38-17-002Z.log
+[2026-11-09T11:38:17.003Z] [ACTIVATE] {"version":"0.43.1"}
+[2026-11-09T11:38:17.006Z] [PROVIDERS_LOADED] {"count":4,"ids":["anthropic","custom","deepseek","openai"]}
+[2026-11-09T11:38:17.009Z] [TERMINAL_MONITOR_STARTED] {}
+[2026-11-09T11:38:17.010Z] [STATUSBAR_REGISTERED] {"id":"deepseekAgent.statusBar"}
+[2026-11-09T11:38:17.036Z] [INLINE_COMPLETION_REGISTERED]

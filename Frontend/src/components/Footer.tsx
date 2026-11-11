@@ -96,12 +96,21 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
-                <span className="text-sm text-primary/70 font-body">Chitungwiza, Zimbabwe</span>
+                <span className="text-sm text-primary/70 font-body">Harare North Address: 175 Waller Avenue
+Groombridge
+Harare
+Zimbabwe</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
+               
+<span className="text-sm text-primary/70 font-body">CBD Address: 23 Tanganyika House, Ground Floor (Corner of 3rd Street & Kwame Nkrumah Avenue), Harare, Zimbabwe</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-secondary mt-0.5 shrink-0" />
                 <div className="flex flex-col text-sm text-primary/70 font-body gap-0.5">
-                  <span>+263 777 996 402</span>
+                  <span>Phone / WhatsApp:+263 777 996 402</span>
+                  <span>+263 77 652 7713 / +263 242 706476</span>
                   <span>+27 83 708 2515</span>
                 </div>
               </div>

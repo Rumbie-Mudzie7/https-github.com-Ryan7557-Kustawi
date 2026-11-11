@@ -135,7 +135,9 @@ const Contact = () => {
               <p className="text-muted-foreground text-sm">
                 Fill out the form below or call{" "}
                 <a href="tel:+263777996402" className="text-accent hover:underline font-semibold">
-                  +263 777 996 402
+                  <span>Phone / WhatsApp:+263 777 996 402</span>
+                  <span>+263 77 652 7713 / +263 242 706476</span>
+                  <span>+27 83 708 2515</span>
                 </a>{" "}
                 or{" "}
                 <a href="tel:+27837082515" className="text-accent hover:underline font-semibold">
@@ -274,7 +276,8 @@ const Contact = () => {
               <div className="p-6 space-y-4">
                 <h2 className="font-display text-lg font-bold mb-4">Location & Contact</h2>
                 {[
-                  { icon: MapPin, text: "Chitungwiza, Zimbabwe" },
+                  { icon: MapPin, text: "Address 1: 175 Waller Avenue, Groombridge, Harare, Zimbabwe" },
+                  { icon: MapPin, text: "Address 2: 23 Tanganyika House (Ground Floor, Stand 881), Corner 3rd Street and Kwame Nkrumah Avenue, Harare, Zimbabwe" },
                   { icon: Phone, text: "+263 777 996 402 / +27 83 708 2515" },
                   { icon: Mail, text: "info@kit.ac.zw" },
                   { icon: Clock, text: "Mon – Fri: 8:00 AM – 5:00 PM" },
