@@ -25,6 +25,7 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
   const [initial, setInitial] = useState<UIMessage[]>([]);
   const [loadingThread, setLoadingThread] = useState(false);
   const [threadError, setThreadError] = useState<string | null>(null);
+  const [storageUnavailable, setStorageUnavailable] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const savedCountRef = useRef(0);
 
@@ -33,6 +34,7 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
     let cancelled = false;
     const bootstrap = async () => {
       setThreadError(null);
+      setStorageUnavailable(false);
       try {
         const t = await listThreads();
         if (cancelled) return;
@@ -47,7 +49,13 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
         }
       } catch (error) {
         if (!cancelled) {
-          setThreadError(error instanceof Error ? error.message : "Unable to connect to chat storage.");
+          console.warn("Chat storage unavailable; starting a temporary conversation.", error);
+          const id = "guest-" + Date.now();
+          setInitial([]);
+          savedCountRef.current = 0;
+          setThreads([{ id, title: "Temporary chat", updated_at: new Date().toISOString() }]);
+          setActiveId(id);
+          setStorageUnavailable(true);
         }
       }
     };
@@ -75,7 +83,13 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
       })
       .catch((error) => {
         if (!cancelled) {
-          setThreadError(error instanceof Error ? error.message : "Unable to load this conversation.");
+          console.warn("Could not load conversation; starting a temporary conversation.", error);
+          const id = "guest-" + Date.now();
+          setInitial([]);
+          savedCountRef.current = 0;
+          setThreads([{ id, title: "Temporary chat", updated_at: new Date().toISOString() }]);
+          setActiveId(id);
+          setStorageUnavailable(true);
         }
       })
       .finally(() => {
@@ -109,9 +123,12 @@ export function ChatWidget({ compact = false }: { compact?: boolean }) {
       initialMessages={initial}
       threads={threads}
       compact={compact}
+      storageUnavailable={storageUnavailable}
+      onRetryStorage={() => setRetryCount((count) => count + 1)}
       onNewThread={async () => {
         try {
           const id = await createThread();
+          setStorageUnavailable(false);
           setThreads((p) => [{ id, title: "New chat", updated_at: new Date().toISOString() }, ...p]);
           setActiveId(id);
         } catch (err) {
@@ -159,6 +176,8 @@ function ChatShell({
   initialMessages,
   threads,
   compact,
+  storageUnavailable,
+  onRetryStorage,
   onNewThread,
   onSelect,
   onDelete,
@@ -169,6 +188,8 @@ function ChatShell({
   initialMessages: UIMessage[];
   threads: ThreadRow[];
   compact: boolean;
+  storageUnavailable: boolean;
+  onRetryStorage: () => void;
   onNewThread: () => void;
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
@@ -301,6 +322,17 @@ function ChatShell({
             </Button>
           )}
         </header>
+
+        {storageUnavailable && (
+          <div role="status" className="flex items-center justify-between gap-3 border-b bg-muted/50 px-4 py-2">
+            <p className="text-xs text-muted-foreground">
+              Conversation storage is unavailable. This temporary chat won’t be saved after you close it.
+            </p>
+            <Button onClick={onRetryStorage} size="sm" variant="outline" className="shrink-0">
+              Retry
+            </Button>
+          </div>
+        )}
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
           {messages.length === 0 && (
